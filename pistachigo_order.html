@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pistachigo | Brunei Robux Topup</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Fredoka"', 'sans-serif'],
+                    },
+                    colors: {
+                        pistachio: {
+                            50: '#f5fbf2',
+                            100: '#e6f5df',
+                            200: '#cdebc0',
+                            300: '#a7da93',
+                            400: '#82c967',
+                            500: '#64b847',
+                            600: '#4a9d34',
+                            700: '#3e712d',
+                            800: '#345a28',
+                            900: '#2b4b22',
+                        },
+                        berry: {
+                            50: '#fdf2f7',
+                            100: '#fce7f1',
+                            200: '#fbcfe4',
+                            300: '#f9a8ce',
+                            400: '#f472ae',
+                            500: '#ec4891',
+                            600: '#db2773',
+                            700: '#be1859',
+                            800: '#9d174a',
+                            900: '#831841',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fafafa;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+        .step-badge {
+            box-shadow: 0 4px 12px rgba(236, 72, 145, 0.25);
+        }
+        .card-clean {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            box-shadow: 0 6px 24px -6px rgba(15, 23, 42, 0.06);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-berry-200 selection:text-berry-900">
+
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] hidden max-w-[92vw] sm:max-w-md px-5 py-3 rounded-2xl shadow-xl border-2 text-sm font-bold flex items-center gap-2.5 transition-all">
+        <i id="toastIcon" class="fas fa-check-circle text-lg"></i>
+        <span id="toastMessage">Saved!</span>
+    </div>
+
+    <!-- Clean Sticky Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <!-- Brand Logo (Double-tap for Admin PIN) -->
+            <div id="brandLogoTrigger" onclick="handleLogoTap()" class="flex items-center gap-3 cursor-pointer select-none">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-berry-500 to-pistachio-500 p-0.5 shadow-sm shrink-0">
+                    <div class="w-full h-full bg-white rounded-[14px] flex items-center justify-center">
+                        <!-- Custom Pink Robux SVG Logo -->
+                        <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 3L30.99 10.5V25.5L18 33L5.01 25.5V10.5L18 3Z" stroke="#ec4891" stroke-width="3" fill="#fdf2f7" stroke-linejoin="round"/>
+                            <path d="M18 7.5L27.09 12.75V23.25L18 28.5L8.91 23.25V12.75L18 7.5Z" stroke="#db2773" stroke-width="2" stroke-linejoin="round"/>
+                            <rect x="14.5" y="14.5" width="7" height="7" rx="1.2" fill="#ec4891"/>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-display font-bold text-xl tracking-tight text-slate-900">Pistachigo</span>
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-pistachio-100 text-pistachio-800 border border-pistachio-200">BN</span>
+                    </div>
+                    <p data-i18n="brandSubtitle" class="text-xs font-bold text-slate-600">🇧🇳 Topup Robux</p>
+                </div>
+            </div>
+
+            <!-- Right Controls: Language Toggle & Socials -->
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleLanguage()" id="langToggleBtn"
+                        class="px-3 py-2 rounded-xl bg-berry-50 hover:bg-berry-100 border-2 border-berry-200 text-berry-700 font-extrabold text-xs flex items-center gap-1.5 transition shrink-0">
+                    <i class="fas fa-globe text-berry-600"></i>
+                    <span id="langToggleText">EN | BM</span>
+                </button>
+
+                <a href="https://whatsapp.com/channel/0029VbEcZInHQbS45EN4iE1U" target="_blank" rel="noopener" title="Join WhatsApp Channel"
+                   class="w-9 h-9 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 flex items-center justify-center text-base transition">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://www.tiktok.com/@pistachig0" target="_blank" rel="noopener" title="TikTok"
+                   class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 flex items-center justify-center text-sm transition">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="https://www.instagram.com/pistachigo.bn" target="_blank" rel="noopener" title="Instagram"
+                   class="hidden sm:flex w-9 h-9 rounded-xl bg-pink-50 hover:bg-pink-100 border border-pink-200 text-pink-600 items-center justify-center text-base transition">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Vibrant Navigation Bar -->
+        <nav class="bg-slate-50/90 border-t border-slate-200/80">
+            <div class="max-w-3xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <button type="button" onclick="switchTab('order')" id="tabBtn-order"
+                        class="px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-berry-600 text-white shadow-sm flex items-center gap-1.5 shrink-0 transition">
+                    <i class="fas fa-bag-shopping"></i>
+                    <span data-i18n="navOrder">Order</span>
+                </button>
+
+                <button type="button" onclick="switchTab('track')" id="tabBtn-track"
+                        class="px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-pistachio-600 text-white shadow-sm flex items-center gap-1.5 shrink-0 transition">
+                    <i class="fas fa-magnifying-glass-location"></i>
+                    <span data-i18n="navTrack">Track</span>
+                </button>
+
+                <button type="button" onclick="openHowToOrderModal()"
+                        class="px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm bg-white hover:bg-berry-50 text-slate-800 border border-slate-200 flex items-center gap-1.5 shrink-0 transition">
+                    <i class="fas fa-circle-question text-berry-500"></i>
+                    <span data-i18n="navHowToOrder">How to Order</span>
+                </button>
+
+                <button type="button" onclick="switchTab('reviews')" id="tabBtn-reviews"
+                        class="px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 flex items-center gap-1.5 shrink-0 transition">
+                    <i class="fas fa-star text-amber-500"></i>
+                    <span data-i18n="navReviews">Reviews</span>
+                </button>
+
+                <button type="button" onclick="openTutorialModal()"
+                        class="px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 flex items-center gap-1.5 shrink-0 transition">
+                    <i class="fas fa-shield-halved text-pistachio-600"></i>
+                    <span data-i18n="nav2sv">2SV Guide</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Admin Quick Bar (Visible only after unlocking PIN) -->
+    <div id="adminQuickBar" class="hidden bg-slate-900 text-white border-b border-slate-800">
+        <div class="max-w-3xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 font-bold text-pistachio-300">
+                <i class="fas fa-crown"></i>
+                <span>Owner Mode Active</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="openSetupModal()" class="px-3 py-1.5 rounded-lg bg-berry-600 hover:bg-berry-500 font-bold text-white transition">
+                    <i class="fas fa-gear mr-1"></i> Sheet Sync & Email Setup
+                </button>
+                <button type="button" onclick="openStockModal()" class="px-3 py-1.5 rounded-lg bg-pistachio-600 hover:bg-pistachio-500 font-bold text-white transition">
+                    <i class="fas fa-boxes-stacked mr-1"></i> Stock & Promo
+                </button>
+                <button type="button" onclick="lockAdminMode()" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 font-bold text-slate-200 transition">
+                    Lock
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-2xl w-full mx-auto px-4 py-6 space-y-6">
+
+        <!-- ============================================================== -->
+        <!-- SECTION 1: ORDER ROBUX                                         -->
+        <!-- ============================================================== -->
+        <section id="section-order" class="space-y-6">
+
+            <!-- Live Stock & Solo-Managed Banner -->
+            <div class="card-clean rounded-3xl p-4 sm:p-5 space-y-3 border-pistachio-200 bg-gradient-to-br from-white via-pistachio-50/40 to-berry-50/40">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span id="stockPulseDot" class="w-3.5 h-3.5 rounded-full bg-pistachio-500 animate-pulse shrink-0"></span>
+                        <div>
+                            <p data-i18n="stockStatusLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Live Stock Status</p>
+                            <p id="stockStatusText" class="text-sm font-extrabold text-slate-900">Ready Stock • Fast Delivery (5 mins – 1 hr)</p>
+                        </div>
+                    </div>
+                    <span id="happyHourBadge" class="hidden px-3 py-1 rounded-full bg-berry-600 text-white font-extrabold text-[11px] animate-bounce shrink-0">
+                        🎉 HAPPY HOUR ON!
+                    </span>
+                </div>
+
+                <!-- Solo-managed notice -->
+                <div class="flex items-start gap-2.5 px-3.5 py-2.5 rounded-2xl bg-amber-50/90 border border-amber-200 text-xs text-amber-900 font-semibold">
+                    <i class="fas fa-user-check text-amber-600 mt-0.5 shrink-0"></i>
+                    <span data-i18n="soloOwnerNote">Please note: This store is managed by 1 person only. Thank you for your patience while your order is being processed!</span>
+                </div>
+
+                <!-- WhatsApp Channel Promo Banner -->
+                <a href="https://whatsapp.com/channel/0029VbEcZInHQbS45EN4iE1U" target="_blank" rel="noopener"
+                   class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 transition group">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-base shrink-0">
+                            <i class="fab fa-whatsapp"></i>
+                        </span>
+                        <p data-i18n="waChannelPromo" class="text-xs font-bold text-emerald-950 leading-snug">
+                            Join our WhatsApp Channel for Happy Hour timings, promos &amp; giveaways!
+                        </p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-extrabold text-[11px] shrink-0 group-hover:scale-105 transition">
+                        <span data-i18n="btnJoinChannel">Join</span> <i class="fas fa-arrow-up-right-from-square ml-0.5"></i>
+                    </span>
+                </a>
+            </div>
+
+            <!-- STEP 1: CHOOSE ROBUX PACKAGES -->
+            <div class="card-clean rounded-3xl p-5 sm:p-6 space-y-5">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="step-badge w-9 h-9 rounded-2xl bg-berry-600 text-white font-display font-bold text-lg flex items-center justify-center shrink-0">1</span>
+                        <div>
+                            <h2 data-i18n="step1Title" class="font-display font-bold text-lg sm:text-xl text-slate-900">Choose Your Robux Pack</h2>
+                            <p data-i18n="step1Sub" class="text-xs text-slate-600">Mix &amp; match packs up to 1,500 R$ per order</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="clearCart()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 font-bold text-xs transition">
+                        <i class="fas fa-rotate-left mr-1"></i> <span data-i18n="btnClear">Clear</span>
+                    </button>
+                </div>
+
+                <!-- 1,500 R$ Limit Progress Bar -->
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <div class="flex items-center justify-between text-xs font-extrabold">
+                        <span class="text-slate-700"><span id="cartTotalRobuxLabel">0</span> / 1,500 R$</span>
+                        <span id="remainingLimitText" class="text-pistachio-700">1,500 R$ remaining</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="limitProgressBar" class="h-full bg-gradient-to-r from-berry-500 to-pistachio-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Packages Grid -->
+                <div id="packagesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Selected Bundle Summary Box -->
+                <div class="rounded-2xl bg-berry-50/70 border-2 border-berry-200 p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span data-i18n="yourBundleLabel" class="text-xs font-extrabold uppercase tracking-wider text-berry-800">Your Selected Bundle</span>
+                        <span id="bundleCountBadge" class="px-2.5 py-0.5 rounded-full bg-berry-600 text-white text-[11px] font-extrabold">0 packs</span>
+                    </div>
+
+                    <div id="selectedBundleList" class="divide-y divide-berry-200/60">
+                        <span class="text-slate-500 text-xs">No packs selected yet. Tap a Robux pack above to add!</span>
+                    </div>
+
+                    <div class="pt-2.5 border-t border-berry-200 flex items-center justify-between">
+                        <div>
+                            <p data-i18n="totalRobuxLabel" class="text-[11px] font-bold text-slate-600">Total Robux</p>
+                            <p class="font-display font-bold text-xl text-pistachio-700"><span id="summaryTotalRobux">0</span> R$</p>
+                        </div>
+                        <div class="text-right">
+                            <p data-i18n="totalToPayLabel" class="text-[11px] font-bold text-slate-600">Total to Pay</p>
+                            <p class="font-display font-bold text-2xl text-berry-600"><span id="summaryTotalPrice">0.00</span> BND</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: ACCOUNT DETAILS -->
+            <div class="card-clean rounded-3xl p-5 sm:p-6 space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="step-badge w-9 h-9 rounded-2xl bg-pistachio-600 text-white font-display font-bold text-lg flex items-center justify-center shrink-0">2</span>
+                    <div>
+                        <h2 data-i18n="step2Title" class="font-display font-bold text-lg sm:text-xl text-slate-900">Your Account Details</h2>
+                        <p data-i18n="step2Sub" class="text-xs text-slate-600">Make sure your Roblox username is spelled accurately</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label data-i18n="lblFullName" class="block text-xs font-extrabold text-slate-700 mb-1.5">Your Name / Nickname *</label>
+                        <input type="text" id="custName" placeholder="e.g. Qistina"
+                               class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-berry-500 focus:outline-none text-sm font-bold text-slate-900">
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label data-i18n="lblRobloxUser" class="block text-xs font-extrabold text-slate-700">Roblox Username *</label>
+                            <button type="button" onclick="openTutorialModal()" data-i18n="btnCheck2sv" class="text-[11px] font-extrabold text-berry-600 hover:underline">
+                                How to turn on 2SV?
+                            </button>
+                        </div>
+                        <input type="text" id="robloxUsername" placeholder="@RobloxUsername"
+                               class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-berry-500 focus:outline-none text-sm font-bold text-slate-900">
+                    </div>
+
+                    <div>
+                        <label data-i18n="lblWhatsapp" class="block text-xs font-extrabold text-slate-700 mb-1.5">WhatsApp Number (Brunei) *</label>
+                        <div class="flex items-center rounded-2xl border-2 border-slate-200 focus-within:border-berry-500 bg-white overflow-hidden">
+                            <span class="px-3.5 py-3 bg-slate-100 text-slate-700 font-extrabold text-sm border-r border-slate-200">+673</span>
+                            <input type="tel" id="custPhone" placeholder="8123456" maxlength="8"
+                                   class="w-full px-3.5 py-3 focus:outline-none text-sm font-bold text-slate-900">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label data-i18n="lblEmail" class="block text-xs font-extrabold text-slate-700 mb-1.5">Email (For Official Receipt) *</label>
+                        <input type="email" id="custEmail" placeholder="you@gmail.com"
+                               class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-berry-500 focus:outline-none text-sm font-bold text-slate-900">
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3: PAYMENT & RECEIPT UPLOAD -->
+            <div class="card-clean rounded-3xl p-5 sm:p-6 space-y-5">
+                <div class="flex items-center gap-3">
+                    <span class="step-badge w-9 h-9 rounded-2xl bg-berry-600 text-white font-display font-bold text-lg flex items-center justify-center shrink-0">3</span>
+                    <div>
+                        <h2 data-i18n="step3Title" class="font-display font-bold text-lg sm:text-xl text-slate-900">Payment &amp; Receipt Upload</h2>
+                        <p data-i18n="step3Sub" class="text-xs text-slate-600">Transfer exact amount &amp; upload your payment proof</p>
+                    </div>
+                </div>
+
+                <!-- Payment Method Selector -->
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button" id="payBtn-bibd" onclick="selectPaymentMethod('BIBD Transfer')"
+                            class="p-3.5 rounded-2xl border-2 border-berry-500 bg-berry-50 text-berry-900 font-extrabold text-sm flex flex-col items-center gap-1 transition">
+                        <i class="fas fa-building-columns text-lg text-berry-600"></i>
+                        <span data-i18n="payBibd">BIBD Transfer</span>
+                    </button>
+                    <button type="button" id="payBtn-cdm" onclick="selectPaymentMethod('CDM Cash Deposit')"
+                            class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 font-extrabold text-sm flex flex-col items-center gap-1 transition">
+                        <i class="fas fa-money-bill-wave text-lg text-pistachio-600"></i>
+                        <span data-i18n="payCdm">CDM Cash Deposit</span>
+                    </button>
+                </div>
+
+                <!-- BIBD Account Details Card -->
+                <div class="rounded-2xl bg-slate-900 text-white p-4 sm:p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span id="bankMethodHeader" class="text-xs font-extrabold uppercase tracking-wider text-pistachio-300">BIBD Online Transfer Details</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-berry-600 text-[10px] font-extrabold">BIBD BN</span>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-slate-800/90 border border-slate-700 flex items-center justify-between gap-2">
+                        <div>
+                            <p data-i18n="lblAccountNo" class="text-[11px] text-slate-400 font-semibold">Account Number</p>
+                            <p id="bibdAccountNumber" class="font-mono font-extrabold text-lg sm:text-xl tracking-wide text-white">00011020115456</p>
+                        </div>
+                        <button type="button" onclick="copyBankAccount()" class="px-3.5 py-2 rounded-xl bg-pistachio-600 hover:bg-pistachio-500 text-white font-extrabold text-xs shrink-0 transition">
+                            <i class="fas fa-copy mr-1"></i> <span data-i18n="btnCopy">Copy</span>
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs pt-1">
+                        <div>
+                            <span data-i18n="lblAccountName" class="text-slate-400">Account Name:</span>
+                            <strong class="text-white block sm:inline">NUR IZZ FARAHIYAH HASNA' BINTI JELUDIN</strong>
+                        </div>
+                        <div class="sm:text-right shrink-0">
+                            <span data-i18n="lblAmountDue" class="text-slate-400">Amount:</span>
+                            <strong class="text-berry-400 text-sm"><span id="bankBoxAmount">0.00</span> BND</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Receipt Upload Box -->
+                <div class="space-y-2">
+                    <label data-i18n="lblUploadReceipt" class="block text-xs font-extrabold text-slate-700">Upload Payment Receipt Screenshot *</label>
+                    <label for="receiptFileInput"
+                           class="block cursor-pointer rounded-2xl border-2 border-dashed border-berry-300 hover:border-berry-500 bg-berry-50/40 p-5 text-center transition">
+                        <div id="uploadPlaceholder" class="space-y-1.5">
+                            <div class="w-11 h-11 rounded-2xl bg-berry-100 text-berry-600 flex items-center justify-center text-xl mx-auto">
+                                <i class="fas fa-cloud-arrow-up"></i>
+                            </div>
+                            <p id="uploadInstructionText" class="text-xs sm:text-sm font-extrabold text-slate-800">Tap to upload your BIBD transfer screenshot</p>
+                            <p data-i18n="uploadSubHint" class="text-[11px] text-slate-500">JPG, PNG or Screenshot (Max 5MB)</p>
+                        </div>
+
+                        <div id="uploadPreviewWrap" class="hidden space-y-2">
+                            <img id="receiptPreviewImg" src="" alt="Receipt Preview" class="max-h-44 mx-auto rounded-xl border border-slate-200 shadow-sm">
+                            <p id="receiptFileName" class="text-xs font-bold text-pistachio-700 truncate"></p>
+                            <div class="flex items-center justify-center gap-2 pt-1">
+                                <span data-i18n="btnChangePhoto" class="inline-block px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-[11px] font-bold text-slate-700">Tap to change photo</span>
+                                <button type="button" onclick="deleteUploadedReceipt(event)"
+                                        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[11px] font-extrabold text-rose-700 transition">
+                                    <i class="fas fa-trash-can"></i>
+                                    <span data-i18n="btnDeleteReceipt">Delete Receipt</span>
+                                </button>
+                            </div>
+                        </div>
+                    </label>
+                    <input type="file" id="receiptFileInput" accept="image/*" onchange="handleReceiptUpload(event)" class="hidden">
+                </div>
+
+                <!-- Submit Button -->
+                <div class="space-y-2.5 pt-1">
+                    <button type="button" id="submitOrderBtn" onclick="submitOrder()"
+                            class="w-full py-4 rounded-2xl bg-gradient-to-r from-berry-600 to-pistachio-600 hover:from-berry-700 hover:to-pistachio-700 text-white font-display font-bold text-base sm:text-lg shadow-lg flex items-center justify-center gap-2 transition">
+                        <i class="fas fa-paper-plane"></i>
+                        <span data-i18n="btnSubmitOrder">Submit Order &amp; Generate Receipt</span>
+                    </button>
+                    <div class="flex items-center justify-center">
+                        <button type="button" onclick="switchTab('track')"
+                                class="px-3.5 py-1.5 rounded-xl bg-pistachio-50 hover:bg-pistachio-100 border border-pistachio-200 text-pistachio-800 font-extrabold text-xs inline-flex items-center gap-1.5 transition">
+                            <i class="fas fa-magnifying-glass-location"></i>
+                            <span data-i18n="btnGoToTrack">Already ordered? Go to Track Order →</span>
+                        </button>
+                    </div>
+                    <p data-i18n="submitNote" class="text-[11px] text-center text-slate-600 leading-relaxed">
+                        Order notifies Pistachigo immediately &amp; sends confirmation to your email once sent! (Please check your <strong>Spam / Junk</strong> folder just in case.)
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- SECTION 2: TRACK ORDER STATUS & PURCHASE HISTORY               -->
+        <!-- ============================================================== -->
+        <section id="section-track" class="hidden space-y-6">
+            <div class="card-clean rounded-3xl p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-pistachio-100 text-pistachio-700 flex items-center justify-center text-lg">
+                            <i class="fas fa-magnifying-glass-location"></i>
+                        </div>
+                        <div>
+                            <h2 data-i18n="trackTitle" class="font-display font-bold text-xl text-slate-900">Track Your Order</h2>
+                            <p data-i18n="trackSub" class="text-xs sm:text-sm text-slate-600">Enter your Receipt ID (e.g. PST-1234) or Roblox Username</p>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="switchTab('order')"
+                            class="px-4 py-2 rounded-2xl bg-berry-600 hover:bg-berry-700 text-white font-extrabold text-xs shadow-sm inline-flex items-center gap-1.5 transition shrink-0">
+                        <i class="fas fa-plus"></i>
+                        <span data-i18n="btnOrderMore">Order More Robux</span>
+                    </button>
+                </div>
+
+                <div class="flex gap-2">
+                    <input type="text" id="trackOrderInput" placeholder="PST-1234 or @RobloxUser"
+                           class="flex-1 px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-pistachio-500 focus:outline-none font-mono font-extrabold text-sm sm:text-base text-slate-900">
+                    <button type="button" onclick="trackOrder()" id="trackSearchBtn"
+                            class="px-5 py-3 rounded-2xl bg-pistachio-600 hover:bg-pistachio-700 text-white font-extrabold text-sm transition shrink-0">
+                        <i class="fas fa-search mr-1"></i> <span data-i18n="btnSearch">Check</span>
+                    </button>
+                </div>
+
+                <div id="trackResultContainer" class="hidden pt-2">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Saved Customer Purchase History Card -->
+            <div class="card-clean rounded-3xl p-5 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-2xl bg-berry-100 text-berry-700 flex items-center justify-center text-base">
+                            <i class="fas fa-clock-rotate-left"></i>
+                        </div>
+                        <div>
+                            <h3 data-i18n="historyTitle" class="font-display font-bold text-base sm:text-lg text-slate-900">Your Purchase History</h3>
+                            <p data-i18n="historySub" class="text-xs text-slate-600">Saved automatically in case you forgot your Receipt ID</p>
+                        </div>
+                    </div>
+                    <span id="historyCountBadge" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-extrabold text-xs">0</span>
+                </div>
+
+                <div id="purchaseHistoryList" class="space-y-2.5">
+                    <!-- Populated dynamically from localStorage -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- SECTION 3: CUSTOMER REVIEWS & FEEDBACK                         -->
+        <!-- ============================================================== -->
+        <section id="section-reviews" class="hidden space-y-6">
+            <div class="card-clean rounded-3xl p-5 sm:p-6 space-y-5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 data-i18n="reviewsTitle" class="font-display font-bold text-xl text-slate-900">Verified Customer Reviews</h2>
+                        <p data-i18n="reviewsSub" class="text-xs sm:text-sm text-slate-600">Real feedback from Brunei Roblox players</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs">⭐ 5.0 / 5.0</span>
+                </div>
+
+                <!-- Reviews Feed (Shows 2 initially + Dropdown Button) -->
+                <div id="reviewsFeed" class="space-y-3">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <div id="reviewsToggleWrap" class="hidden pt-1">
+                    <button type="button" id="reviewsToggleBtn" onclick="toggleShowAllReviews()"
+                            class="w-full py-2.5 px-4 rounded-2xl bg-berry-50 hover:bg-berry-100 border-2 border-berry-200 text-berry-700 font-extrabold text-xs transition flex items-center justify-center gap-2">
+                        <!-- Populated dynamically -->
+                    </button>
+                </div>
+
+                <!-- Leave a Review Form -->
+                <div class="pt-4 border-t border-slate-200 space-y-3">
+                    <h3 data-i18n="leaveReviewTitle" class="font-display font-bold text-base text-slate-900">Leave Your Feedback</h3>
+
+                    <div class="flex items-center gap-2" id="starRatingSelector">
+                        <button type="button" onclick="setRating(1)" class="text-2xl">⭐</button>
+                        <button type="button" onclick="setRating(2)" class="text-2xl">⭐</button>
+                        <button type="button" onclick="setRating(3)" class="text-2xl">⭐</button>
+                        <button type="button" onclick="setRating(4)" class="text-2xl">⭐</button>
+                        <button type="button" onclick="setRating(5)" class="text-2xl">⭐</button>
+                    </div>
+
+                    <input type="text" id="reviewNameInput" placeholder="Your Name (will be masked for privacy, e.g. A***a)"
+                           class="w-full px-4 py-2.5 rounded-2xl border-2 border-slate-200 focus:border-berry-500 focus:outline-none text-sm font-semibold">
+
+                    <textarea id="reviewTextInput" rows="2" placeholder="How fast was your Robux delivery?"
+                              class="w-full px-4 py-2.5 rounded-2xl border-2 border-slate-200 focus:border-berry-500 focus:outline-none text-sm font-semibold"></textarea>
+
+                    <button type="button" onclick="submitReview()"
+                            class="w-full py-3 rounded-2xl bg-berry-600 hover:bg-berry-700 text-white font-extrabold text-sm transition">
+                        <span data-i18n="btnPostReview">Post Review</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white py-5 px-4 text-center text-xs text-slate-500 space-y-1">
+        <p class="font-bold text-slate-700">Pistachigo Brunei • Topup Robux</p>
+        <p>TikTok: @pistachig0 • Instagram: @pistachigo.bn • Email: pistachigobn@gmail.com</p>
+    </footer>
+
+    <!-- ================================================================== -->
+    <!-- MODAL 1: SELECT LANGUAGE / PILIH BAHASA (POPUP ON FIRST VISIT)     -->
+    <!-- ================================================================== -->
+    <div id="languageWelcomeModal" class="fixed inset-0 z-[100] hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center space-y-5 shadow-2xl border-2 border-berry-200">
+            <div class="w-16 h-16 rounded-3xl bg-gradient-to-br from-berry-500 to-pistachio-500 p-0.5 mx-auto shadow-md">
+                <div class="w-full h-full bg-white rounded-[22px] flex items-center justify-center">
+                    <svg viewBox="0 0 36 36" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 3L30.99 10.5V25.5L18 33L5.01 25.5V10.5L18 3Z" stroke="#ec4891" stroke-width="3" fill="#fdf2f7" stroke-linejoin="round"/>
+                        <path d="M18 7.5L27.09 12.75V23.25L18 28.5L8.91 23.25V12.75L18 7.5Z" stroke="#db2773" stroke-width="2" stroke-linejoin="round"/>
+                        <rect x="14.5" y="14.5" width="7" height="7" rx="1.2" fill="#ec4891"/>
+                    </svg>
+                </div>
+            </div>
+            <div>
+                <h2 class="font-display font-bold text-xl text-slate-900">Welcome to Pistachigo!</h2>
+                <p class="text-xs font-bold text-slate-500 mt-1">Select Language / Pilih Bahasa</p>
+            </div>
+            <div class="grid grid-cols-1 gap-3">
+                <button type="button" onclick="chooseWelcomeLanguage('en')"
+                        class="w-full py-3.5 px-4 rounded-2xl bg-berry-600 hover:bg-berry-700 text-white font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-md transition">
+                    <span class="text-lg">🇬🇧</span>
+                    <span>English</span>
+                </button>
+                <button type="button" onclick="chooseWelcomeLanguage('bm')"
+                        class="w-full py-3.5 px-4 rounded-2xl bg-pistachio-600 hover:bg-pistachio-700 text-white font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-md transition">
+                    <span class="text-lg">🇧🇳</span>
+                    <span>Bahasa Melayu</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- MODAL 2: HOW TO ORDER / CARA MEMBUAT PESANAN                       -->
+    <!-- ================================================================== -->
+    <div id="howToOrderModal" class="fixed inset-0 z-[95] hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl border-2 border-pistachio-200 my-auto">
+            <div class="flex items-center justify-between">
+                <h3 data-i18n="htoTitle" class="font-display font-bold text-xl text-slate-900">How to Order Robux 🍨</h3>
+                <button type="button" onclick="closeModal('howToOrderModal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+            </div>
+
+            <div class="space-y-2.5">
+                <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-berry-50/70 border border-berry-200">
+                    <span class="w-7 h-7 rounded-xl bg-berry-600 text-white font-display font-bold text-sm flex items-center justify-center shrink-0">1</span>
+                    <div>
+                        <h4 data-i18n="htoStep1Title" class="font-bold text-sm text-slate-900">Choose Your Robux Pack</h4>
+                        <p data-i18n="htoStep1Desc" class="text-xs text-slate-600 mt-0.5">Select any Robux packs up to 1,500 R$ per order.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-pistachio-50/70 border border-pistachio-200">
+                    <span class="w-7 h-7 rounded-xl bg-pistachio-600 text-white font-display font-bold text-sm flex items-center justify-center shrink-0">2</span>
+                    <div>
+                        <h4 data-i18n="htoStep2Title" class="font-bold text-sm text-slate-900">Enter Roblox Username &amp; Email</h4>
+                        <p data-i18n="htoStep2Desc" class="text-xs text-slate-600 mt-0.5">Double-check your @RobloxUsername &amp; ensure 2-Step Verification (2SV) is enabled.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-berry-50/70 border border-berry-200">
+                    <span class="w-7 h-7 rounded-xl bg-berry-600 text-white font-display font-bold text-sm flex items-center justify-center shrink-0">3</span>
+                    <div>
+                        <h4 data-i18n="htoStep3Title" class="font-bold text-sm text-slate-900">Pay via BIBD / CDM &amp; Upload Proof</h4>
+                        <p data-i18n="htoStep3Desc" class="text-xs text-slate-600 mt-0.5">Transfer the exact BND total to our BIBD account and attach your receipt screenshot.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-pistachio-50/70 border border-pistachio-200">
+                    <span class="w-7 h-7 rounded-xl bg-pistachio-600 text-white font-display font-bold text-sm flex items-center justify-center shrink-0">4</span>
+                    <div>
+                        <h4 data-i18n="htoStep4Title" class="font-bold text-sm text-slate-900">Get Your Receipt ID &amp; Official Email</h4>
+                        <p data-i18n="htoStep4Desc" class="text-xs text-slate-600 mt-0.5">Save your <strong>PST-XXXX</strong> Receipt ID to track status, and receive your pink invoice email once Robux is sent! <em>(Check Spam/Junk folder just in case.)</em></p>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" onclick="closeModal('howToOrderModal')"
+                    class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-berry-600 to-pistachio-600 text-white font-extrabold text-sm shadow-md transition">
+                <span data-i18n="htoBtnStart">Start Ordering Now! 🚀</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- MODAL 3: ORDER CONFIRMED RECEIPT POPUP                             -->
+    <!-- ================================================================== -->
+    <div id="orderSuccessModal" class="fixed inset-0 z-[95] hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl border-2 border-pistachio-300">
+            <div class="w-14 h-14 rounded-2xl bg-pistachio-100 text-pistachio-700 flex items-center justify-center text-3xl mx-auto">
+                ✅
+            </div>
+            <div>
+                <h3 data-i18n="modalOrderTitle" class="font-display font-bold text-xl text-slate-900">Order Received!</h3>
+                <p data-i18n="modalOrderSub" class="text-xs text-slate-600 mt-1">Save your Receipt ID below to track your Robux delivery</p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-berry-50 border-2 border-berry-200 flex items-center justify-between">
+                <div class="text-left">
+                    <p class="text-[11px] font-bold text-berry-700 uppercase">Receipt ID</p>
+                    <p id="modalReceiptId" class="font-mono font-extrabold text-xl text-slate-900">PST-0000</p>
+                </div>
+                <button type="button" onclick="copyReceiptId()" class="px-3.5 py-2 rounded-xl bg-berry-600 text-white font-extrabold text-xs">
+                    <i class="fas fa-copy mr-1"></i> Copy ID
+                </button>
+            </div>
+
+            <div class="bg-slate-50 rounded-2xl p-3.5 text-left text-xs space-y-1.5 border border-slate-200">
+                <div class="flex justify-between"><span class="text-slate-500">Roblox Username:</span><strong id="modalRoblox" class="text-slate-900">@user</strong></div>
+                <div class="flex justify-between"><span class="text-slate-500">Robux Bundle:</span><strong id="modalRobux" class="text-pistachio-700">100 R$</strong></div>
+                <div class="flex justify-between"><span class="text-slate-500">Total Paid:</span><strong id="modalPrice" class="text-berry-600">2.00 BND</strong></div>
+                <div class="flex justify-between"><span class="text-slate-500">Confirmation Email:</span><strong id="modalEmail" class="text-slate-800 truncate max-w-[170px]">email@example.com</strong></div>
+            </div>
+
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-[11px] text-amber-900 font-semibold flex items-center gap-2 text-left">
+                <i class="fas fa-inbox text-amber-600 shrink-0"></i>
+                <span data-i18n="modalSpamNote">Once your Robux is sent, we will email your official pink receipt. Please check your <strong>Spam / Junk</strong> folder just in case!</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                <button type="button" onclick="goToTrackFromModal()" class="flex-1 py-3 rounded-2xl bg-pistachio-600 hover:bg-pistachio-700 text-white font-extrabold text-xs inline-flex items-center justify-center gap-1.5 transition">
+                    <i class="fas fa-magnifying-glass-location"></i>
+                    <span data-i18n="btnTrackNow">Track My Order Now →</span>
+                </button>
+                <button type="button" onclick="closeModal('orderSuccessModal')" class="flex-1 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs transition">
+                    <span data-i18n="btnOrderMore">Order More Robux</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- MODAL 4: 2SV TUTORIAL MODAL                                        -->
+    <!-- ================================================================== -->
+    <div id="tutorialModal" class="fixed inset-0 z-[95] hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl border-2 border-slate-200">
+            <div class="flex items-center justify-between">
+                <h3 data-i18n="tutTitle" class="font-display font-bold text-lg text-slate-900">2SV &amp; Parent Email Tutorial 🔐</h3>
+                <button type="button" onclick="closeModal('tutorialModal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+            </div>
+            <div class="space-y-2.5 text-xs text-slate-700 leading-relaxed">
+                <p data-i18n="tutIntro">To receive Robux smoothly without login delays, make sure your Roblox account has an Email verified:</p>
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                    <p data-i18n="tutStep1Title" class="font-bold text-slate-900">1. Open Roblox Settings → Account Info</p>
+                    <p data-i18n="tutStep1Desc">Add your email (or parent's email) and click <strong>Verify Email</strong>.</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                    <p data-i18n="tutStep2Title" class="font-bold text-slate-900">2. Settings → Security → 2-Step Verification</p>
+                    <p data-i18n="tutStep2Desc">Turn ON <strong>Email (2SV)</strong> so your account stays safe and ready for topups.</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeModal('tutorialModal')" data-i18n="tutBtnGotIt" class="w-full py-3 rounded-2xl bg-slate-900 text-white font-extrabold text-xs">
+                Got It!
+            </button>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- MODAL: CUSTOM DELETE CONFIRMATION POPUP                            -->
+    <!-- ================================================================== -->
+    <div id="deleteConfirmModal" class="fixed inset-0 z-[115] hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xs w-full p-6 text-center space-y-4 shadow-2xl border-2 border-rose-200">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl mx-auto">
+                <i class="fas fa-trash-can"></i>
+            </div>
+            <div>
+                <h3 id="deleteConfirmTitle" class="font-display font-bold text-lg text-slate-900">Are you sure you want to delete?</h3>
+                <p id="deleteConfirmDesc" class="text-xs text-slate-600 mt-1">This action cannot be undone.</p>
+            </div>
+            <div class="flex gap-2 pt-1">
+                <button type="button" onclick="closeModal('deleteConfirmModal')" id="deleteConfirmCancelBtn"
+                        class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs transition">
+                    Cancel
+                </button>
+                <button type="button" onclick="confirmPendingDelete()" id="deleteConfirmYesBtn"
+                        class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs transition">
+                    Yes, Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- MODAL 5: ADMIN PIN UNLOCK MODAL                                    -->
+    <!-- ================================================================== -->
+    <div id="adminPinModal" class="fixed inset-0 z-[110] hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xs w-full p-6 text-center space-y-4 shadow-2xl">
+            <h3 class="font-display font-bold text-lg text-slate-900">Owner Access 🔒</h3>
+            <input type="password" id="adminPinInput" placeholder="Enter Owner PIN"
+                   class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 text-center font-bold text-sm">
+            <div class="flex gap-2">
+                <button type="button" onclick="closeModal('adminPinModal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 font-bold text-xs">Cancel</button>
+                <button type="button" onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl bg-berry-600 text-white font-bold text-xs">Unlock</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- MODAL 6: STOCK & PROMO MANAGER (OWNER)                             -->
+    <!-- ================================================================== -->
+    <div id="stockModal" class="fixed inset-0 z-[110] hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg text-slate-900">Stock &amp; Happy Hour Settings</h3>
+                <button type="button" onclick="closeModal('stockModal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">BIBD Account Number Shown to Buyers</label>
+                    <input type="text" id="adminBibdInput" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono font-bold">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Stock Status Mode</label>
+                    <select id="adminStockMode" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold">
+                        <option value="ready">🟢 Ready Stock (Fast Delivery 5 mins – 1 hr)</option>
+                        <option value="low">🟡 Low Stock (Limited Packs)</option>
+                        <option value="away">🔴 Away Right Now • Slower Delivery</option>
+                        <option value="restocking">🟠 Restocking Soon</option>
+                    </select>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-xl bg-berry-50 border border-berry-200">
+                    <span class="font-bold text-berry-900">Enable Happy Hour Bonus Robux?</span>
+                    <input type="checkbox" id="adminHappyHourCheck" class="w-5 h-5 accent-berry-600">
+                </div>
+            </div>
+
+            <button type="button" onclick="saveAdminSettings()" class="w-full py-3 rounded-2xl bg-pistachio-600 text-white font-extrabold text-xs">
+                Save Store Settings
+            </button>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- MODAL 7: GOOGLE SHEET SYNC & PINK EMAIL APPS SCRIPT SETUP          -->
+    <!-- ================================================================== -->
+    <div id="setupModal" class="fixed inset-0 z-[110] hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 space-y-4 shadow-2xl my-auto">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg text-slate-900">Google Sheet Sync &amp; Pink Invoice Email Setup</h3>
+                <button type="button" onclick="closeModal('setupModal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-pistachio-50 border border-pistachio-200 text-xs text-pistachio-950 space-y-1.5">
+                <p class="font-extrabold"><i class="fas fa-circle-check text-pistachio-600 mr-1"></i> Built-In Cloud Connection (No URL Pasting Needed!)</p>
+                <p>Your Google Apps Script URL is saved directly inside <code>DEFAULT_SCRIPT_URL</code> in this file so every customer on any phone automatically gets live Stock Status, Happy Hour, Order Tracking &amp; Reviews.</p>
+                <div class="pt-1">
+                    <button type="button" onclick="syncFeedbacksSheetNow()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-[11px]">
+                        <i class="fas fa-rotate mr-1"></i> Initialize &amp; Sync Google Sheet Tabs Now
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+                <span class="text-xs font-extrabold text-slate-700">Complete Apps Script (Live Global Stock/Happy Hour + Auto-Invoice + Reviews):</span>
+                <button type="button" onclick="copyAppsScript()" class="px-3.5 py-1.5 rounded-xl bg-berry-600 hover:bg-berry-700 text-white font-extrabold text-xs">
+                    <i class="fas fa-copy mr-1"></i> Copy Script
+                </button>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1">
+                <p class="font-extrabold"><i class="fas fa-bolt text-amber-600 mr-1"></i> Important for Automatic Customer Invoice Emails:</p>
+                <p>After pasting &amp; deploying the script, open <strong>Triggers (⏰ alarm icon on left sidebar)</strong> in Apps Script → click <strong>+ Add Trigger</strong> → choose function <strong><code>onOrderStatusEdit</code></strong> → Event type: <strong>On edit</strong> → Save &amp; Allow Gmail permissions!</p>
+            </div>
+
+            <pre id="appsScriptCode" class="bg-slate-900 text-emerald-300 p-4 rounded-2xl text-[11px] font-mono overflow-x-auto max-h-64 leading-relaxed select-all">// =========================================================================
+// PISTACHIGO COMPLETE GOOGLE APPS SCRIPT
+// (GLOBAL LIVE STATUS/HAPPY HOUR + AUTO PINK INVOICE + LIVE REVIEWS)
+// =========================================================================
+
+const OWNER_EMAIL = "pistachigobn@gmail.com";
+const ADMIN_PIN = "pistachigo230906";
+const RECEIPTS_FOLDER_NAME = "PistachiGO_Receipts";
+
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    // 0. SAVE GLOBAL STORE SETTINGS (STOCK MODE, HAPPY HOUR, BIBD ACCOUNT)
+    if (data.action === "saveStoreSettings") {
+      if (data.pin !== ADMIN_PIN) {
+        return jsonResponse({ status: "error", message: "Unauthorized PIN" });
+      }
+      let cfgSheet = ss.getSheetByName("StoreSettings");
+      if (!cfgSheet) {
+        cfgSheet = ss.insertSheet("StoreSettings");
+      }
+      cfgSheet.clearContents();
+      cfgSheet.appendRow(["BIBD Account", "Stock Mode", "Happy Hour", "Updated At"]);
+      cfgSheet.appendRow([
+        "'" + String(data.bibd || "00011020115456"),
+        String(data.stockMode || "ready"),
+        data.happyHour ? "TRUE" : "FALSE",
+        new Date().toLocaleString("en-GB", { timeZone: "Asia/Brunei" })
+      ]);
+      return jsonResponse({ status: "success", message: "Global store settings updated!" });
+    }
+
+    // 1. SAVE CUSTOMER REVIEW PERMANENTLY TO "Feedbacks" TAB
+    if (data.action === "submitFeedback") {
+      let fbSheet = ss.getSheetByName("Feedbacks");
+      if (!fbSheet) {
+        fbSheet = ss.insertSheet("Feedbacks");
+        fbSheet.appendRow(["Order ID", "Name", "Rating", "Comment", "Package", "Date", "Show (YES/NO)"]);
+      }
+      const dateStr = data.submittedAt || new Date().toLocaleDateString("en-GB", { timeZone: "Asia/Brunei" });
+      fbSheet.appendRow([
+        data.orderId || "VERIFIED",
+        data.name || "Customer",
+        Number(data.rating) || 5,
+        data.comment || "",
+        data.packageText || "Verified Buyer",
+        dateStr,
+        "YES"
+      ]);
+      return jsonResponse({ status: "success", message: "Feedback saved permanently!" });
+    }
+
+    // 2. SAVE NEW ORDER + RECEIPT TO DRIVE + SEND PINK OWNER ALERT
+    let orderSheet = ss.getSheets()[0];
+    if (orderSheet.getLastRow() === 0) {
+      orderSheet.appendRow([
+        "Order ID", "Timestamp", "Customer Name", "Phone", "Email",
+        "Roblox Username", "Package", "Total Robux", "Total Price (BND)",
+        "Receipt Link", "Status", "Email Log"
+      ]);
+    }
+
+    let receiptUrl = "No file attached";
+    if (data.receiptBase64 && data.receiptName) {
+      const folders = DriveApp.getFoldersByName(RECEIPTS_FOLDER_NAME);
+      const folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(RECEIPTS_FOLDER_NAME);
+      const decoded = Utilities.base64Decode(data.receiptBase64);
+      const blob = Utilities.newBlob(decoded, data.receiptMimeType || "image/png", data.orderId + "_" + data.receiptName);
+      const file = folder.createFile(blob);
+      file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      receiptUrl = file.getUrl();
+    }
+
+    const safePhone = String(data.phone || "").replace(/^'+/, "");
+
+    orderSheet.appendRow([
+      data.orderId,
+      data.submittedAt,
+      data.orderName,
+      "'" + safePhone,
+      data.email,
+      data.robloxUsername,
+      data.packageText,
+      data.totalRobux,
+      data.totalPrice,
+      receiptUrl,
+      "PENDING",
+      ""
+    ]);
+
+    const ownerPlain =
+      "New PistachiGO Order #" + data.orderId + "\n" +
+      "Customer: " + data.orderName + "\n" +
+      "Roblox: " + data.robloxUsername + "\n" +
+      "WhatsApp: +" + safePhone + "\n" +
+      "Email: " + data.email + "\n" +
+      "Bundle: " + data.packageText + "\n" +
+      "Total Paid: BND " + data.totalPrice + "\n" +
+      "Receipt: " + receiptUrl;
+
+    const ownerHtml =
+      '&lt;table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:540px;font-family:Arial,sans-serif;border:2px solid #f472ae;border-radius:16px;background-color:#ffffff;"&gt;' +
+      '&lt;tr&gt;&lt;td bgcolor="#fdf2f7" style="padding:18px 20px;border-bottom:2px solid #fbcfe4;"&gt;' +
+      '&lt;h2 style="margin:0;color:#be1859;font-size:20px;"&gt;PistachiGO New Order Alert&lt;/h2&gt;' +
+      '&lt;p style="margin:4px 0 0;color:#64748b;font-size:12px;"&gt;Receipt #' + data.orderId + ' &bull; Verify payment &amp; send Robux&lt;/p&gt;' +
+      '&lt;/td&gt;&lt;/tr&gt;' +
+      '&lt;tr&gt;&lt;td style="padding:18px 20px;"&gt;' +
+      '&lt;table width="100%" cellpadding="8" cellspacing="0" border="0" bgcolor="#fdf2f7" style="font-size:13px;color:#1e293b;"&gt;' +
+      '&lt;tr&gt;&lt;td style="color:#64748b;"&gt;Order ID:&lt;/td&gt;&lt;td align="right"&gt;&lt;strong&gt;#' + data.orderId + '&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;' +
+      '&lt;tr&gt;&lt;td style="color:#64748b;"&gt;Customer Name:&lt;/td&gt;&lt;td align="right"&gt;&lt;strong&gt;' + data.orderName + '&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;' +
+      '&lt;tr&gt;&lt;td style="color:#64748b;"&gt;Roblox Username:&lt;/td&gt;&lt;td align="right" style="color:#be1859;"&gt;&lt;strong&gt;' + data.robloxUsername + '&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;' +
+      '&lt;tr&gt;&lt;td style="color:#64748b;"&gt;WhatsApp:&lt;/td&gt;&lt;td align="right"&gt;&lt;strong&gt;+' + safePhone + '&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;' +
+      '&lt;tr&gt;&lt;td style="color:#64748b;"&gt;Customer Email:&lt;/td&gt;&lt;td align="right"&gt;&lt;strong&gt;' + data.email + '&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;' +
+      '&lt;tr&gt;&lt;td style="color:#64748b;"&gt;Package:&lt;/td&gt;&lt;td align="right"&gt;&lt;strong&gt;' + data.packageText + '&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;' +
+      '&lt;tr&gt;&lt;td style="border-top:1px solid #fbcfe4;font-weight:bold;"&gt;Total Paid:&lt;/td&gt;&lt;td align="right" style="border-top:1px solid #fbcfe4;color:#be1859;font-size:15px;"&gt;&lt;strong&gt;BND ' + data.totalPrice + '&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;' +
+      '&lt;/table&gt;' +
+      '&lt;p style="margin:14px 0 0;font-size:13px;"&gt;&lt;strong&gt;Receipt Proof:&lt;/strong&gt; &lt;a href="' + receiptUrl + '" style="color:#be1859;"&gt;Click here to view receipt&lt;/a&gt;&lt;/p&gt;' +
+      '&lt;p style="margin:12px 0 0;font-size:12px;color:#64748b;"&gt;Change Status (Column K) to &lt;strong&gt;SENT&lt;/strong&gt; or &lt;strong&gt;Completed&lt;/strong&gt; to email the pink invoice to the customer.&lt;/p&gt;' +
+      '&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;';
+
+    GmailApp.sendEmail(
+      OWNER_EMAIL,
+      "New PistachiGO Order: #" + data.orderId + " (" + data.robloxUsername + ")",
+      ownerPlain,
+      { htmlBody: ownerHtml }
+    );
+
+    return jsonResponse({ status: "success", orderId: data.orderId, receiptUrl: receiptUrl });
+  } catch (err) {
+    return jsonResponse({ status: "error", message: err.toString() });
+  }
+}
+
+function doGet(e) {
+  try {
+    const action = (e &amp;&amp; e.parameter &amp;&amp; e.parameter.action) || "";
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    // FETCH GLOBAL STORE SETTINGS (STOCK MODE, HAPPY HOUR, BIBD ACCOUNT)
+    if (action === "getStoreSettings") {
+      let cfgSheet = ss.getSheetByName("StoreSettings");
+      if (!cfgSheet) {
+        cfgSheet = ss.insertSheet("StoreSettings");
+        cfgSheet.appendRow(["BIBD Account", "Stock Mode", "Happy Hour", "Updated At"]);
+        cfgSheet.appendRow(["'00011020115456", "ready", "FALSE", new Date().toLocaleString("en-GB", { timeZone: "Asia/Brunei" })]);
+      }
+      const vals = cfgSheet.getRange(2, 1, 1, 3).getDisplayValues()[0];
+      let bibdVal = String(vals[0] || "00011020115456").replace(/^'+/, "").trim();
+      if (bibdVal === "11020115456") bibdVal = "00011020115456";
+      return jsonResponse({
+        status: "success",
+        settings: {
+          bibd: bibdVal || "00011020115456",
+          stockMode: (vals[1] || "ready").toLowerCase(),
+          happyHour: String(vals[2] || "FALSE").toUpperCase() === "TRUE"
+        }
+      });
+    }
+
+    // FETCH LIVE FEEDBACKS MANAGED IN GOOGLE SHEET ("Feedbacks" TAB)
+    if (action === "getFeedback") {
+      let fbSheet = ss.getSheetByName("Feedbacks");
+      if (!fbSheet) {
+        fbSheet = ss.insertSheet("Feedbacks");
+        fbSheet.appendRow(["Order ID", "Name", "Rating", "Comment", "Package", "Date", "Show (YES/NO)"]);
+        return jsonResponse({ status: "success", feedbacks: [] });
+      }
+      if (fbSheet.getLastRow() &lt; 2) {
+        return jsonResponse({ status: "success", feedbacks: [] });
+      }
+      const rows = fbSheet.getDataRange().getValues();
+      const feedbacks = [];
+      for (let i = rows.length - 1; i &gt;= 1; i--) {
+        const commentText = String(rows[i][3] || "").trim();
+        if (!commentText) continue;
+        const showFlag = String(rows[i][6] || "YES").trim().toUpperCase();
+        if (showFlag === "NO" || showFlag === "HIDE" || showFlag === "FALSE") continue;
+        feedbacks.push({
+          orderId: rows[i][0],
+          name: rows[i][1],
+          rating: Number(rows[i][2]) || 5,
+          comment: commentText,
+          packageText: rows[i][4],
+          date: rows[i][5]
+        });
+      }
+      return jsonResponse({ status: "success", feedbacks: feedbacks });
+    }
+
+    // CHECK ORDER STATUS BY RECEIPT ID OR ROBLOX USERNAME / PHONE (FORGOTTEN ID)
+    if (action === "checkStatus") {
+      const rawQuery = String((e.parameter &amp;&amp; e.parameter.orderId) || "").trim().toUpperCase();
+      const cleanQuery = rawQuery.replace(/^@+/, "");
+      const orderSheet = ss.getSheets()[0];
+      const rows = orderSheet.getDataRange().getDisplayValues();
+      const matches = [];
+
+      for (let i = rows.length - 1; i &gt;= 1; i--) {
+        const rowOrderId = String(rows[i][0] || "").trim().toUpperCase();
+        const rowPhone = String(rows[i][3] || "").replace(/\D/g, "");
+        const rowRoblox = String(rows[i][5] || "").trim().toUpperCase().replace(/^@+/, "");
+
+        if (
+          rowOrderId === rawQuery ||
+          (cleanQuery.length &gt;= 3 &amp;&amp; rowRoblox === cleanQuery) ||
+          (cleanQuery.length &gt;= 7 &amp;&amp; rowPhone.endsWith(cleanQuery))
+        ) {
+          matches.push({
+            orderId: rows[i][0],
+            submittedAt: rows[i][1],
+            orderName: rows[i][2],
+            phone: String(rows[i][3] || ""),
+            email: rows[i][4],
+            robloxUsername: rows[i][5],
+            packageText: rows[i][6],
+            totalRobux: rows[i][7],
+            totalPrice: rows[i][8],
+            status: String(rows[i][10] || "PENDING").trim()
+          });
+        }
+      }
+
+      if (matches.length &gt; 0) {
+        return jsonResponse({
+          status: "success",
+          orderStatus: matches[0].status,
+          order: matches[0],
+          orders: matches
+        });
+      }
+      return jsonResponse({ status: "error", message: "No orders found" });
+    }
+
+    return jsonResponse({ status: "ok" });
+  } catch (err) {
+    return jsonResponse({ status: "error", message: err.toString() });
+  }
+}
+
+// =========================================================================
+// AUTO-SEND PINK CUSTOMER INVOICE EMAIL WHEN STATUS IS MARKED SENT/COMPLETED
+// =========================================================================
+function onEdit(e) {
+  onOrderStatusEdit(e);
+}
+
+function onOrderStatusEdit(e) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return;
+  try {
+    if (!e || !e.range) return;
+    const sheet = e.range.getSheet();
+    if (sheet.getName() === "Feedbacks" || sheet.getName() === "StoreSettings") return;
+
+    const row = e.range.getRow();
+    const col = e.range.getColumn();
+    if (row &lt; 2) return;
+
+    const lastCol = Math.max(sheet.getLastColumn(), 12);
+    const headers = sheet.getRange(1, 1, 1, lastCol).getDisplayValues()[0];
+    let statusCol = 11;
+    let emailCol = 5;
+    for (let c = 0; c &lt; headers.length; c++) {
+      const h = String(headers[c] || "").trim().toLowerCase();
+      if (h === "status" || h === "order status") statusCol = c + 1;
+      if (h === "email" || h === "customer email") emailCol = c + 1;
+    }
+
+    if (col !== statusCol) return;
+
+    const newStatus = String(e.range.getDisplayValue() || e.value || "").trim().toLowerCase();
+    if (newStatus !== "completed" &amp;&amp; newStatus !== "sent" &amp;&amp; newStatus !== "robux sent" &amp;&amp; newStatus !== "done") return;
+
+    const rowValues = sheet.getRange(row, 1, 1, lastCol).getDisplayValues()[0];
+    const orderId = rowValues[0] || "PST-ORDER";
+    const submittedAt = rowValues[1] || "";
+    const customerName = rowValues[2] || "Customer";
+    const phone = String(rowValues[3] || "").replace(/^'+/, "");
+    const customerEmail = String(rowValues[emailCol - 1] || "").trim();
+    const robloxUsername = rowValues[5] || "";
+    const packageText = rowValues[6] || "";
+    const totalPrice = Number(rowValues[8] || 0).toFixed(2);
+    const logCell = sheet.getRange(row, statusCol + 1);
+
+    if (!customerEmail || !customerEmail.includes("@")) {
+      logCell.setValue("Error: Invalid Customer Email");
+      return;
+    }
+
+    if (String(logCell.getDisplayValue()).trim() === "Invoice Emailed") return;
+
+    const plainBody =
+      "PistachiGO Official Invoice #" + orderId + "\n\n" +
+      "Hi " + customerName + "!\n" +
+      "Great news! Your Robux has been sent to your Roblox account (" + robloxUsername + ").\n\n" +
+      "Invoice / Order ID: #" + orderId + "\n" +
+      "Order Date: " + submittedAt + "\n" +
+      "Roblox Username: " + robloxUsername + "\n" +
+      "Phone / WhatsApp: +" + phone + "\n" +
+      "Package Delivered: " + packageText + "\n" +
+      "Total Paid (BIBD): BND " + totalPrice + "\n\n" +
+      "Thank you for choosing PistachiGO!\n" +
+      "TikTok: @pistachig0 | Instagram: @pistachigo.bn | Email: pistachigobn@gmail.com";
+
+    const htmlBody =
+      '&lt;table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:540px;margin:0 auto;font-family:Arial,sans-serif;border:2px solid #f472ae;border-radius:18px;background-color:#ffffff;color:#1e293b;"&gt;' +
+      '&lt;tr&gt;&lt;td bgcolor="#fdf2f7" style="padding:20px 24px;border-bottom:2px solid #fbcfe4;"&gt;' +
+      '&lt;h2 style="margin:0;color:#be1859;font-size:20px;"&gt;PistachiGO Official Invoice&lt;/h2&gt;' +
+      '&lt;p style="margin:4px 0 0;font-size:12px;color:#64748b;"&gt;Brunei Topup Robux &bull; Robux Sent&lt;/p&gt;' +
+      '&lt;/td&gt;&lt;/tr&gt;' +
+      '&lt;tr&gt;&lt;td style="padding:20px 24px;"&gt;' +
+      '&lt;p style="font-size:14px;margin:0 0 10px;"&gt;Hi &lt;strong&gt;' + customerName + '&lt;/strong&gt;!&lt;/p&gt;' +
+      '&lt;p style="font-size:14px;line-height:1.5;margin:0 0 16px;"&gt;Great news! Your Robux has been sent to your Roblox account (&lt;strong style="color:#be1859;"&gt;' + robloxUsername + '&lt;/strong&gt;). Here is your official invoice:&lt;/p&gt;' +
+      '&lt;table width="100%" cellpadding="10" cellspacing="0" border="0" bgcolor="#fdf2f7" style="font-size:13px;border-radius:12px;"&gt;' +
+      '&lt;tr&gt;&lt;td style="color:#64748b;"&gt;Invoice / Order ID:&lt;/td&gt;&lt;td align="right" style="font-weight:bold;"&gt;#' + orderId + '&lt;/td&gt;&lt;/tr&gt;' +
+      '&lt;tr&gt;&lt;td style="color:#64748b;"&gt;Order Date:&lt;/td&gt;&lt;td align="right" style="font-weight:bold;"&gt;' + submittedAt + '&lt;/td&gt;&lt;/tr&gt;' +
+      '&lt;tr&gt;&lt;td style="color:#64748b;"&gt;Roblox Username:&lt;/td&gt;&lt;td align="right" style="font-weight:bold;color:#be1859;"&gt;' + robloxUsername + '&lt;/td&gt;&lt;/tr&gt;' +
+      '&lt;tr&gt;&lt;td style="color:#64748b;"&gt;Phone / WhatsApp:&lt;/td&gt;&lt;td align="right" style="font-weight:bold;"&gt;+' + phone + '&lt;/td&gt;&lt;/tr&gt;' +
+      '&lt;tr&gt;&lt;td style="color:#64748b;"&gt;Package Delivered:&lt;/td&gt;&lt;td align="right" style="font-weight:bold;"&gt;' + packageText + '&lt;/td&gt;&lt;/tr&gt;' +
+      '&lt;tr&gt;&lt;td style="border-top:1px solid #fbcfe4;font-weight:bold;font-size:14px;"&gt;Total Paid (BIBD):&lt;/td&gt;&lt;td align="right" style="border-top:1px solid #fbcfe4;font-weight:bold;font-size:16px;color:#be1859;"&gt;BND ' + totalPrice + '&lt;/td&gt;&lt;/tr&gt;' +
+      '&lt;/table&gt;' +
+      '&lt;p style="font-size:12px;color:#64748b;text-align:center;margin:18px 0 0;"&gt;Thank you for choosing PistachiGO!&lt;br&gt;TikTok: @pistachig0 &bull; Instagram: @pistachigo.bn &bull; Email: pistachigobn@gmail.com&lt;/p&gt;' +
+      '&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;';
+
+    GmailApp.sendEmail(
+      customerEmail,
+      "PistachiGO Official Invoice #" + orderId + " - Your Robux Has Been Sent!",
+      plainBody,
+      { htmlBody: htmlBody }
+    );
+
+    logCell.setValue("Invoice Emailed");
+  } catch (err) {
+    Logger.log("Invoice email error: " + err.toString());
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function jsonResponse(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+        </div>
+    </div>
+
+    <script>
+        // =================================================================
+        // STATE & CONFIGURATION
+        // =================================================================
+        const ADMIN_PIN_CODE = 'pistachigo230906';
+        const MAX_ROBUX_LIMIT = 1500;
+        const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbydyTiEtU8lG3x6VB9KRnuLBiP8aSNO_bodqpaG334ShcO5hdy0zpw-Xb1sOA1JvJ4s/exec';
+
+        const PACKAGES = [
+            { id: 'p100', robux: 100, price: 2.00, bonus: 10, tagEn: 'Starter', tagBm: 'Permulaan' },
+            { id: 'p150', robux: 150, price: 3.00, bonus: 10, tagEn: 'Popular', tagBm: 'Popular' },
+            { id: 'p250', robux: 250, price: 5.00, bonus: 10, tagEn: 'Value', tagBm: 'Berbaloi' },
+            { id: 'p350', robux: 350, price: 6.00, bonus: 30, tagEn: 'Great Deal', tagBm: 'Jimat' },
+            { id: 'p500', robux: 500, price: 8.00, bonus: 30, tagEn: 'Best Seller', tagBm: 'Terlaris' },
+            { id: 'p750', robux: 750, price: 12.00, bonus: 50, tagEn: 'Pro Pack', tagBm: 'Pek Pro' },
+            { id: 'p1000', robux: 1000, price: 16.00, bonus: 50, tagEn: 'Mega Pack', tagBm: 'Pek Mega' },
+            { id: 'p1500', robux: 1500, price: 23.00, bonus: 80, tagEn: 'Max Limit', tagBm: 'Had Maksima' }
+        ];
+
+        const DEFAULT_REVIEWS = [
+            { name: 'Qistina', rating: 5, text: 'Super fast delivery! Received my 500 Robux in under 10 mins. Trusted BN seller!' },
+            { name: 'Hakim', rating: 5, text: 'Legit & friendly seller! Easy BIBD transfer and got my official invoice via email.' },
+            { name: 'Nadia', rating: 5, text: 'Bought 1,000 R$ during Happy Hour and got +50 free bonus Robux! Will repeat again.' },
+            { name: 'Danial', rating: 5, text: 'Smooth transaction even though managed by 1 person. Highly recommended for Brunei players!' }
+        ];
+
+        let currentLang = localStorage.getItem('pistachigo_lang') || 'en';
+        let cartItems = [];
+        let selectedPaymentMethod = 'BIBD Transfer';
+        let uploadedReceiptBase64 = '';
+        let uploadedReceiptName = '';
+        let uploadedReceiptMime = 'image/png';
+        let currentRating = 5;
+        let showAllReviews = false;
+        let pendingDeleteAction = null;
+        let logoTapCount = 0;
+        let logoTapTimer = null;
+        // =================================================================
+        const I18N = {
+            en: {
+                brandSubtitle: '🇧🇳 Topup Robux',
+                navOrder: 'Order',
+                navTrack: 'Track',
+                navHowToOrder: 'How to Order',
+                navReviews: 'Reviews',
+                nav2sv: '2SV Guide',
+                stockStatusLabel: 'Live Stock Status',
+                soloOwnerNote: 'Please note: This store is managed by 1 person only. Thank you for your patience while your order is being processed!',
+                waChannelPromo: 'Join our WhatsApp Channel for Happy Hour timings, promos & giveaways!',
+                btnJoinChannel: 'Join',
+                step1Title: 'Choose Your Robux Pack',
+                step1Sub: 'Mix & match packs up to 1,500 R$ per order',
+                btnClear: 'Clear',
+                yourBundleLabel: 'Your Selected Bundle',
+                totalRobuxLabel: 'Total Robux',
+                totalToPayLabel: 'Total to Pay',
+                step2Title: 'Your Account Details',
+                step2Sub: 'Make sure your Roblox username is spelled accurately',
+                lblFullName: 'Your Name / Nickname *',
+                lblRobloxUser: 'Roblox Username *',
+                btnCheck2sv: 'How to turn on 2SV?',
+                lblWhatsapp: 'WhatsApp Number (Brunei) *',
+                lblEmail: 'Email (For Official Receipt) *',
+                step3Title: 'Payment & Receipt Upload',
+                step3Sub: 'Transfer exact amount & upload your payment proof',
+                payBibd: 'BIBD Transfer',
+                payCdm: 'CDM Cash Deposit',
+                lblAccountNo: 'Account Number',
+                btnCopy: 'Copy',
+                lblAccountName: 'Account Name:',
+                lblAmountDue: 'Amount:',
+                lblUploadReceipt: 'Upload Payment Receipt Screenshot *',
+                uploadSubHint: 'JPG, PNG or Screenshot (Max 5MB)',
+                btnChangePhoto: 'Tap to change photo',
+                btnDeleteReceipt: 'Delete Receipt',
+                btnSubmitOrder: 'Submit Order & Generate Receipt',
+                btnGoToTrack: 'Already ordered? Go to Track Order →',
+                btnTrackNow: 'Track My Order Now →',
+                btnOrderMore: 'Order More Robux',
+                submitNote: 'Order notifies Pistachigo immediately & sends confirmation to your email once sent! (Please check your <strong>Spam / Junk</strong> folder just in case.)',
+                trackTitle: 'Track Your Order',
+                trackSub: 'Enter your Receipt ID (e.g. PST-1234) or Roblox Username',
+                btnSearch: 'Check',
+                historyTitle: 'Your Purchase History',
+                historySub: 'Saved automatically in case you forgot your Receipt ID',
+                reviewsTitle: 'Verified Customer Reviews',
+                reviewsSub: 'Real feedback from Brunei Roblox players',
+                leaveReviewTitle: 'Leave Your Feedback',
+                btnPostReview: 'Post Review',
+                htoTitle: 'How to Order Robux 🍨',
+                htoStep1Title: 'Choose Your Robux Pack',
+                htoStep1Desc: 'Select any Robux packs up to 1,500 R$ per order.',
+                htoStep2Title: 'Enter Roblox Username & Email',
+                htoStep2Desc: 'Double-check your @RobloxUsername & ensure 2-Step Verification (2SV) is enabled.',
+                htoStep3Title: 'Pay via BIBD / CDM & Upload Proof',
+                htoStep3Desc: 'Transfer the exact BND total to our BIBD account and attach your receipt screenshot.',
+                htoStep4Title: 'Get Your Receipt ID & Official Email',
+                htoStep4Desc: 'Save your <strong>PST-XXXX</strong> Receipt ID to track status, and receive your pink invoice email once Robux is sent! <em>(Check Spam/Junk folder just in case.)</em>',
+                htoBtnStart: 'Start Ordering Now! 🚀',
+                modalOrderTitle: 'Order Received!',
+                modalOrderSub: 'Save your Receipt ID below to track your Robux delivery',
+                modalSpamNote: 'Once your Robux is sent, we will email your official pink receipt. Please check your <strong>Spam / Junk</strong> folder just in case!',
+                tutTitle: '2SV & Parent Email Tutorial 🔐',
+                tutIntro: 'To receive Robux smoothly without login delays, make sure your Roblox account has an Email verified:',
+                tutStep1Title: '1. Open Roblox Settings → Account Info',
+                tutStep1Desc: 'Add your email (or parent\'s email) and click <strong>Verify Email</strong>.',
+                tutStep2Title: '2. Settings → Security → 2-Step Verification',
+                tutStep2Desc: 'Turn ON <strong>Email (2SV)</strong> so your account stays safe and ready for topups.',
+                tutBtnGotIt: 'Got It!'
+            },
+            bm: {
+                brandSubtitle: '🇧🇳 Topup Robux',
+                navOrder: 'Pesan',
+                navTrack: 'Semak',
+                navHowToOrder: 'Cara Beli',
+                navReviews: 'Ulasan',
+                nav2sv: 'Panduan 2SV',
+                stockStatusLabel: 'Status Stok Semasa',
+                soloOwnerNote: 'Nota penting: Kedai ini diuruskan oleh 1 orang sahaja. Terima kasih atas kesabaran anda sementara pesanan diproses!',
+                waChannelPromo: 'Sertai Saluran WhatsApp kami untuk waktu Happy Hour, promo & giveaway!',
+                btnJoinChannel: 'Sertai',
+                step1Title: 'Pilih Pakej Robux Anda',
+                step1Sub: 'Gabungkan pakej sehingga 1,500 R$ setiap pesanan',
+                btnClear: 'Padam',
+                yourBundleLabel: 'Pakej Pilihan Anda',
+                totalRobuxLabel: 'Jumlah Robux',
+                totalToPayLabel: 'Jumlah Bayaran',
+                step2Title: 'Maklumat Akaun Anda',
+                step2Sub: 'Pastikan nama pengguna Roblox anda dieja dengan tepat',
+                lblFullName: 'Nama / Nama Panggilan *',
+                lblRobloxUser: 'Nama Pengguna Roblox *',
+                btnCheck2sv: 'Cara aktifkan 2SV?',
+                lblWhatsapp: 'Nombor WhatsApp (Brunei) *',
+                lblEmail: 'E-mel (Untuk Resit Rasmi) *',
+                step3Title: 'Pembayaran & Muat Naik Resit',
+                step3Sub: 'Pindahkan jumlah BND yang tepat & muat naik bukti bayaran',
+                payBibd: 'Pindahan BIBD',
+                payCdm: 'Deposit Tunai CDM',
+                lblAccountNo: 'Nombor Akaun',
+                btnCopy: 'Salin',
+                lblAccountName: 'Nama Akaun:',
+                lblAmountDue: 'Jumlah:',
+                lblUploadReceipt: 'Muat Naik Tangkapan Skrin Resit Bayaran *',
+                uploadSubHint: 'JPG, PNG atau Tangkapan Skrin (Maks 5MB)',
+                btnChangePhoto: 'Ketik untuk tukar gambar',
+                btnDeleteReceipt: 'Padam Resit',
+                btnSubmitOrder: 'Hantar Pesanan & Jana Resit',
+                btnGoToTrack: 'Sudah memesan? Semak Pesanan →',
+                btnTrackNow: 'Semak Pesanan Sekarang →',
+                btnOrderMore: 'Pesan Lagi Robux',
+                submitNote: 'Pesanan akan dihantar terus ke Pistachigo & invois rasmi akan dihantar ke e-mel anda! (Sila semak folder <strong>Spam / Junk</strong> jika tiada di Inbox.)',
+                trackTitle: 'Semak Status Pesanan',
+                trackSub: 'Masukkan ID Resit (cth. PST-1234) atau Nama Pengguna Roblox anda',
+                btnSearch: 'Semak',
+                historyTitle: 'Sejarah Pembelian Anda',
+                historySub: 'Disimpan secara automatik jika anda terlupa ID Resit',
+                reviewsTitle: 'Ulasan Pelanggan Disahkan',
+                reviewsSub: 'Maklum balas sebenar daripada pemain Roblox Brunei',
+                leaveReviewTitle: 'Tinggalkan Ulasan Anda',
+                btnPostReview: 'Hantar Ulasan',
+                htoTitle: 'Cara Membuat Pesanan Robux 🍨',
+                htoStep1Title: 'Pilih Pakej Robux Anda',
+                htoStep1Desc: 'Pilih mana-mana pakej Robux sehingga had 1,500 R$ setiap pesanan.',
+                htoStep2Title: 'Masukkan Nama Roblox & E-mel',
+                htoStep2Desc: 'Pastikan @RobloxUsername anda tepat & Pengesahan 2-Langkah (2SV) diaktifkan.',
+                htoStep3Title: 'Bayar melalui BIBD / CDM & Muat Naik Resit',
+                htoStep3Desc: 'Pindahkan jumlah BND yang tepat ke akaun BIBD kami dan muat naik resit anda.',
+                htoStep4Title: 'Terima ID Resit & E-mel Invois Rasmi',
+                htoStep4Desc: 'Simpan ID Resit <strong>PST-XXXX</strong> anda untuk semakan status, dan terima invois rasmi berwarna merah jambu apabila Robux dihantar! <em>(Sila semak folder Spam/Junk jika tiada di Inbox.)</em>',
+                htoBtnStart: 'Mula Memesan Sekarang! 🚀',
+                modalOrderTitle: 'Pesanan Diterima!',
+                modalOrderSub: 'Simpan ID Resit di bawah untuk menyemak penghantaran Robux anda',
+                modalSpamNote: 'Apabila Robux anda dihantar, kami akan e-melkan resit rasmi berwarna merah jambu. Sila semak folder <strong>Spam / Junk</strong> anda juga!',
+                tutTitle: 'Panduan 2SV & E-mel Ibu Bapa 🔐',
+                tutIntro: 'Untuk menerima Robux dengan lancar tanpa kelewatan log masuk, pastikan akaun Roblox anda mempunyai E-mel yang disahkan:',
+                tutStep1Title: '1. Buka Tetapan (Settings) Roblox → Info Akaun (Account Info)',
+                tutStep1Desc: 'Masukkan e-mel anda (atau e-mel ibu bapa) dan tekan <strong>Sahkan E-mel (Verify Email)</strong>.',
+                tutStep2Title: '2. Tetapan (Settings) → Keselamatan (Security) → Pengesahan 2-Langkah (2-Step Verification)',
+                tutStep2Desc: 'Aktifkan (ON) <strong>E-mel (2SV)</strong> supaya akaun anda selamat dan sedia untuk topup.',
+                tutBtnGotIt: 'Faham!'
+            }
+        };
+
+        // =================================================================
+        // CORE UI & PACKAGE LOGIC
+        // =================================================================
+        function showToast(msg, type = 'success') {
+            const banner = document.getElementById('toastBanner');
+            const icon = document.getElementById('toastIcon');
+            const text = document.getElementById('toastMessage');
+            banner.className = 'fixed top-4 left-1/2 -translate-x-1/2 z-[120] max-w-[92vw] sm:max-w-md px-5 py-3 rounded-2xl shadow-xl border-2 text-sm font-bold flex items-center gap-2.5 transition-all';
+            if (type === 'error') {
+                banner.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-800');
+                icon.className = 'fas fa-circle-exclamation text-rose-600 text-lg';
+            } else {
+                banner.classList.add('bg-pistachio-50', 'border-pistachio-300', 'text-pistachio-900');
+                icon.className = 'fas fa-circle-check text-pistachio-600 text-lg';
+            }
+            text.textContent = msg;
+            banner.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => banner.classList.add('hidden'), 3200);
+        }
+
+        function isHappyHourActive() {
+            return localStorage.getItem('pistachigo_happy_hour') === 'true';
+        }
+
+        function getCartTotals() {
+            const happy = isHappyHourActive();
+            let baseRobux = 0;
+            let bonusRobux = 0;
+            let totalPrice = 0;
+            cartItems.forEach(item => {
+                baseRobux += item.robux * item.qty;
+                if (happy) bonusRobux += item.bonus * item.qty;
+                totalPrice += item.price * item.qty;
+            });
+            return { baseRobux, bonusRobux, totalRobux: baseRobux + bonusRobux, totalPrice };
+        }
+
+        function renderPackages() {
+            const grid = document.getElementById('packagesGrid');
+            if (!grid) return;
+            const happy = isHappyHourActive();
+            const isBm = currentLang === 'bm';
+            const { baseRobux } = getCartTotals();
+
+            grid.innerHTML = PACKAGES.map(pkg => {
+                const existing = cartItems.find(c => c.id === pkg.id);
+                const qty = existing ? existing.qty : 0;
+                const canAdd = (baseRobux + pkg.robux) <= MAX_ROBUX_LIMIT;
+                const tag = isBm ? pkg.tagBm : pkg.tagEn;
+
+                return `
+                    <div class="p-3.5 rounded-2xl border-2 ${qty > 0 ? 'border-berry-500 bg-berry-50/40' : 'border-slate-200 bg-white'} flex flex-col justify-between gap-2.5 transition">
+                        <div class="flex items-start justify-between gap-1">
+                            <div>
+                                <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-pistachio-100 text-pistachio-800 mb-1">${tag}</span>
+                                <p class="font-display font-bold text-lg text-slate-900">${pkg.robux.toLocaleString()} R$</p>
+                                ${happy ? `<p class="text-[11px] font-extrabold text-berry-600">+${pkg.bonus} R$ Bonus</p>` : ''}
+                            </div>
+                            <span class="font-extrabold text-sm text-berry-700 bg-berry-50 px-2.5 py-1 rounded-xl border border-berry-200">${pkg.price.toFixed(2)} BND</span>
+                        </div>
+
+                        ${qty === 0 ? `
+                            <button type="button" onclick="addPack('${pkg.id}')" ${!canAdd ? 'disabled' : ''}
+                                    class="w-full py-2 rounded-xl font-extrabold text-xs transition ${canAdd ? 'bg-slate-900 hover:bg-berry-600 text-white' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">
+                                ${canAdd ? (isBm ? '+ Tambah' : '+ Add') : (isBm ? 'Had Maksima' : 'Max Limit')}
+                            </button>
+                        ` : `
+                            <div class="flex items-center justify-between bg-white border-2 border-berry-300 rounded-xl p-1">
+                                <button type="button" onclick="removePack('${pkg.id}')" class="w-8 h-7 rounded-lg bg-berry-100 text-berry-800 font-extrabold text-sm">−</button>
+                                <span class="font-extrabold text-sm text-slate-900">${qty}x</span>
+                                <button type="button" onclick="addPack('${pkg.id}')" ${!canAdd ? 'disabled' : ''} class="w-8 h-7 rounded-lg ${canAdd ? 'bg-berry-600 text-white' : 'bg-slate-100 text-slate-400'} font-extrabold text-sm">+</button>
+                            </div>
+                        `}
+                    </div>
+                `;
+            }).join('');
+
+            updateCartSummary();
+        }
+
+        function addPack(id) {
+            const pkg = PACKAGES.find(p => p.id === id);
+            if (!pkg) return;
+            const { baseRobux } = getCartTotals();
+            if (baseRobux + pkg.robux > MAX_ROBUX_LIMIT) {
+                showToast(currentLang === 'bm' ? 'Had maksima 1,500 R$ setiap pesanan!' : 'Maximum 1,500 R$ per order!', 'error');
+                return;
+            }
+            const existing = cartItems.find(c => c.id === id);
+            if (existing) existing.qty += 1;
+            else cartItems.push({ ...pkg, qty: 1 });
+            renderPackages();
+        }
+
+        function removePack(id) {
+            const idx = cartItems.findIndex(c => c.id === id);
+            if (idx === -1) return;
+            if (cartItems[idx].qty > 1) cartItems[idx].qty -= 1;
+            else cartItems.splice(idx, 1);
+            renderPackages();
+        }
+
+        function clearCart() {
+            cartItems = [];
+            renderPackages();
+        }
+
+        function updateCartSummary() {
+            const { baseRobux, totalRobux, totalPrice } = getCartTotals();
+            const remaining = Math.max(0, MAX_ROBUX_LIMIT - baseRobux);
+            const pct = Math.min(100, (baseRobux / MAX_ROBUX_LIMIT) * 100);
+            const isBm = currentLang === 'bm';
+
+            document.getElementById('cartTotalRobuxLabel').textContent = baseRobux.toLocaleString();
+            document.getElementById('remainingLimitText').textContent = isBm
+                ? `Baki ${remaining.toLocaleString()} R$ lagi`
+                : `${remaining.toLocaleString()} R$ remaining`;
+            document.getElementById('limitProgressBar').style.width = pct + '%';
+
+            const totalPacks = cartItems.reduce((sum, i) => sum + i.qty, 0);
+            document.getElementById('bundleCountBadge').textContent = isBm ? `${totalPacks} pakej` : `${totalPacks} packs`;
+
+            const listEl = document.getElementById('selectedBundleList');
+            if (cartItems.length === 0) {
+                listEl.innerHTML = `<span class="text-slate-500 text-xs">${isBm ? 'Tiada pakej dipilih lagi. Ketik pakej Robux di atas!' : 'No packs selected yet. Tap a Robux pack above to add!'}</span>`;
+            } else {
+                listEl.innerHTML = cartItems.map(i => `
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-800 py-1">
+                        <span>${i.qty}x ${i.robux.toLocaleString()} R$</span>
+                        <span>${(i.price * i.qty).toFixed(2)} BND</span>
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('summaryTotalRobux').textContent = totalRobux.toLocaleString();
+            document.getElementById('summaryTotalPrice').textContent = totalPrice.toFixed(2);
+            document.getElementById('bankBoxAmount').textContent = totalPrice.toFixed(2);
+        }
+
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            const isBm = currentLang === 'bm';
+            const bibdBtn = document.getElementById('payBtn-bibd');
+            const cdmBtn = document.getElementById('payBtn-cdm');
+            const header = document.getElementById('bankMethodHeader');
+            const uploadText = document.getElementById('uploadInstructionText');
+
+            if (method === 'BIBD Transfer') {
+                bibdBtn.className = 'p-3.5 rounded-2xl border-2 border-berry-500 bg-berry-50 text-berry-900 font-extrabold text-sm flex flex-col items-center gap-1 transition';
+                cdmBtn.className = 'p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 font-extrabold text-sm flex flex-col items-center gap-1 transition';
+                header.textContent = isBm ? 'Butiran Pindahan BIBD Online' : 'BIBD Online Transfer Details';
+                uploadText.textContent = isBm ? 'Ketik untuk muat naik tangkapan skrin pindahan BIBD anda' : 'Tap to upload your BIBD transfer screenshot';
+            } else {
+                cdmBtn.className = 'p-3.5 rounded-2xl border-2 border-pistachio-500 bg-pistachio-50 text-pistachio-900 font-extrabold text-sm flex flex-col items-center gap-1 transition';
+                bibdBtn.className = 'p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 font-extrabold text-sm flex flex-col items-center gap-1 transition';
+                header.textContent = isBm ? 'Butiran Mesin Deposit Tunai (CDM)' : 'CDM Cash Deposit Details';
+                uploadText.textContent = isBm ? 'Ketik untuk muat naik gambar resit kertas CDM yang jelas' : 'Tap to upload a clear photo of your CDM paper receipt';
+            }
+        }
+
+        function copyBankAccount() {
+            const acc = document.getElementById('bibdAccountNumber').textContent.trim();
+            const temp = document.createElement('textarea');
+            temp.value = acc;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(currentLang === 'bm' ? 'Nombor akaun disalin!' : 'Account number copied!');
+        }
+
+        function handleReceiptUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('File too large (Max 5MB)', 'error');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                uploadedReceiptBase64 = dataUrl.split(',')[1];
+                uploadedReceiptName = file.name;
+                uploadedReceiptMime = file.type || 'image/png';
+
+                document.getElementById('receiptPreviewImg').src = dataUrl;
+                document.getElementById('receiptFileName').textContent = file.name;
+                document.getElementById('uploadPlaceholder').classList.add('hidden');
+                document.getElementById('uploadPreviewWrap').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function deleteUploadedReceipt(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            openDeleteConfirmModal('upload');
+        }
+
+        function performDeleteUploadedReceipt() {
+            uploadedReceiptBase64 = '';
+            uploadedReceiptName = '';
+            uploadedReceiptMime = 'image/png';
+            const input = document.getElementById('receiptFileInput');
+            if (input) input.value = '';
+            document.getElementById('receiptPreviewImg').src = '';
+            document.getElementById('receiptFileName').textContent = '';
+            document.getElementById('uploadPreviewWrap').classList.add('hidden');
+            document.getElementById('uploadPlaceholder').classList.remove('hidden');
+            showToast(currentLang === 'bm' ? 'Resit dipadam!' : 'Receipt removed!');
+        }
+
+        // =================================================================
+        // ORDER SUBMISSION & TRACKING
+        // =================================================================
+        async function submitOrder() {
+            const { totalRobux, totalPrice } = getCartTotals();
+            const orderName = document.getElementById('custName').value.trim();
+            let robloxUser = document.getElementById('robloxUsername').value.trim();
+            const phoneRaw = document.getElementById('custPhone').value.replace(/\D/g, '');
+            const email = document.getElementById('custEmail').value.trim();
+
+            if (cartItems.length === 0) {
+                showToast(currentLang === 'bm' ? 'Sila pilih pakej Robux dahulu!' : 'Please select at least one Robux pack!', 'error');
+                return;
+            }
+            if (!orderName || !robloxUser || phoneRaw.length < 7 || !email.includes('@')) {
+                showToast(currentLang === 'bm' ? 'Sila lengkapkan semua maklumat dengan tepat!' : 'Please fill in all required account details!', 'error');
+                return;
+            }
+            if (!uploadedReceiptBase64) {
+                showToast(currentLang === 'bm' ? 'Sila muat naik resit pembayaran!' : 'Please upload your payment receipt screenshot!', 'error');
+                return;
+            }
+
+            if (!robloxUser.startsWith('@')) robloxUser = '@' + robloxUser;
+            const orderId = 'PST-' + Math.floor(1000 + Math.random() * 9000);
+            const packageText = cartItems.map(i => `${i.qty}x ${i.robux}R$`).join(', ') + ` (${selectedPaymentMethod})`;
+            const submittedAt = new Date().toLocaleString('en-GB', { timeZone: 'Asia/Brunei' });
+
+            const orderRecord = {
+                orderId,
+                submittedAt,
+                orderName,
+                phone: '673 ' + phoneRaw,
+                email,
+                robloxUsername: robloxUser,
+                packageText,
+                totalRobux,
+                totalPrice: totalPrice.toFixed(2),
+                status: 'PENDING'
+            };
+
+            const localOrders = JSON.parse(localStorage.getItem('pistachigo_orders') || '[]');
+            localOrders.unshift(orderRecord);
+            localStorage.setItem('pistachigo_orders', JSON.stringify(localOrders));
+            renderPurchaseHistory();
+
+            const btn = document.getElementById('submitOrderBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Submitting...</span>';
+
+            const scriptUrl = getScriptUrl();
+            if (scriptUrl) {
+                try {
+                    await fetch(scriptUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            ...orderRecord,
+                            receiptBase64: uploadedReceiptBase64,
+                            receiptName: uploadedReceiptName,
+                            receiptMimeType: uploadedReceiptMime
+                        })
+                    });
+                } catch (err) {
+                    console.warn('Sheet sync notice:', err);
+                }
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = `<i class="fas fa-paper-plane"></i> <span data-i18n="btnSubmitOrder">${I18N[currentLang].btnSubmitOrder}</span>`;
+
+            document.getElementById('modalReceiptId').textContent = orderId;
+            document.getElementById('modalRoblox').textContent = robloxUser;
+            document.getElementById('modalRobux').textContent = totalRobux.toLocaleString() + ' R$';
+            document.getElementById('modalPrice').textContent = totalPrice.toFixed(2) + ' BND';
+            document.getElementById('modalEmail').textContent = email;
+            document.getElementById('orderSuccessModal').classList.remove('hidden');
+
+            clearCart();
+            uploadedReceiptBase64 = '';
+            document.getElementById('uploadPlaceholder').classList.remove('hidden');
+            document.getElementById('uploadPreviewWrap').classList.add('hidden');
+        }
+
+        function getScriptUrl() {
+            const url = (DEFAULT_SCRIPT_URL || '').trim();
+            if (!url || url.includes('YOUR_DEPLOYED_SCRIPT_ID')) return '';
+            return url;
+        }
+
+        function formatBruneiDateTime(rawDate) {
+            if (!rawDate) return '';
+            const str = String(rawDate).trim();
+            const parsed = new Date(str);
+            if (!isNaN(parsed.getTime()) && (str.includes('T') || str.endsWith('Z') || str.includes('GMT'))) {
+                return parsed.toLocaleString('en-GB', {
+                    timeZone: 'Asia/Brunei',
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                });
+            }
+            return str;
+        }
+
+        function renderPurchaseHistory() {
+            const listEl = document.getElementById('purchaseHistoryList');
+            const badgeEl = document.getElementById('historyCountBadge');
+            if (!listEl) return;
+
+            const localOrders = JSON.parse(localStorage.getItem('pistachigo_orders') || '[]');
+            const isBm = currentLang === 'bm';
+            if (badgeEl) badgeEl.textContent = localOrders.length;
+
+            if (localOrders.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-slate-500 p-3 rounded-2xl bg-slate-50 border border-slate-200">${isBm ? 'Tiada rekod pesanan di peranti ini lagi. Anda masih boleh mencari menggunakan Nama Pengguna Roblox anda di atas!' : 'No orders saved on this device yet. You can still look up forgotten IDs using your @RobloxUsername above!'}</p>`;
+                return;
+            }
+
+            listEl.innerHTML = localOrders.map(o => {
+                const statusUpper = String(o.status || 'PENDING').toUpperCase();
+                const isSent = statusUpper === 'SENT' || statusUpper === 'COMPLETED' || statusUpper === 'ROBUX SENT';
+                const isFailed = statusUpper === 'FAKE' || statusUpper === 'FAILED' || statusUpper === 'INVALID' || statusUpper === 'REJECTED';
+                const badgeClass = isSent
+                    ? 'bg-pistachio-100 text-pistachio-800'
+                    : (isFailed ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800');
+                const badgeLabel = isSent
+                    ? '✅ SENT'
+                    : (isFailed ? '❌ FAILED / FAKE' : '⏳ PENDING');
+                return `
+                    <div class="p-3.5 rounded-2xl bg-slate-50 hover:bg-pistachio-50/60 border border-slate-200 flex items-center justify-between gap-3 transition">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="font-mono font-extrabold text-sm text-slate-900">${o.orderId}</span>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass}">
+                                    ${badgeLabel}
+                                </span>
+                            </div>
+                            <p class="text-xs font-bold text-slate-700 truncate mt-0.5">${o.robloxUsername} • ${o.packageText}</p>
+                            <p class="text-[11px] text-slate-500">${formatBruneiDateTime(o.submittedAt)} • <strong>${o.totalPrice} BND</strong></p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="quickCheckOrder('${o.orderId}')"
+                                    class="px-3 py-2 rounded-xl bg-white hover:bg-pistachio-600 hover:text-white border border-slate-300 text-slate-800 font-extrabold text-xs transition">
+                                ${isBm ? 'Semak' : 'Check'}
+                            </button>
+                            <button type="button" onclick="deleteHistoryOrder('${o.orderId}')" title="${isBm ? 'Padam resit ini' : 'Delete this receipt'}"
+                                    class="px-2.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-600 hover:text-white border border-rose-200 text-rose-700 font-extrabold text-xs inline-flex items-center gap-1 transition">
+                                <i class="fas fa-trash-can"></i>
+                                <span>${isBm ? 'Padam' : 'Delete'}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function deleteHistoryOrder(orderId) {
+            openDeleteConfirmModal('history', orderId);
+        }
+
+        function openDeleteConfirmModal(type, orderId = null) {
+            const isBm = currentLang === 'bm';
+            pendingDeleteAction = { type, orderId };
+
+            document.getElementById('deleteConfirmTitle').textContent = isBm
+                ? 'Adakah anda pasti mahu memadam?'
+                : 'Are you sure you want to delete?';
+
+            document.getElementById('deleteConfirmDesc').textContent = type === 'history'
+                ? (isBm ? `Resit ${orderId} akan dipadam dari sejarah pembelian anda.` : `Receipt ${orderId} will be removed from your purchase history.`)
+                : (isBm ? 'Gambar resit yang dimuat naik akan dipadam.' : 'Your uploaded payment receipt screenshot will be removed.');
+
+            document.getElementById('deleteConfirmCancelBtn').textContent = isBm ? 'Batal' : 'Cancel';
+            document.getElementById('deleteConfirmYesBtn').textContent = isBm ? 'Ya, Padam' : 'Yes, Delete';
+
+            document.getElementById('deleteConfirmModal').classList.remove('hidden');
+        }
+
+        function confirmPendingDelete() {
+            if (!pendingDeleteAction) return;
+            const { type, orderId } = pendingDeleteAction;
+            pendingDeleteAction = null;
+            closeModal('deleteConfirmModal');
+
+            if (type === 'upload') {
+                performDeleteUploadedReceipt();
+            } else if (type === 'history' && orderId) {
+                const localOrders = JSON.parse(localStorage.getItem('pistachigo_orders') || '[]');
+                const filtered = localOrders.filter(o => String(o.orderId) !== String(orderId));
+                localStorage.setItem('pistachigo_orders', JSON.stringify(filtered));
+                renderPurchaseHistory();
+                showToast(currentLang === 'bm' ? 'Resit dipadam dari sejarah!' : 'Receipt deleted from history!');
+            }
+        }
+
+        function quickCheckOrder(orderId) {
+            document.getElementById('trackOrderInput').value = orderId;
+            trackOrder();
+        }
+
+        function copyReceiptId() {
+            const id = document.getElementById('modalReceiptId').textContent;
+            const temp = document.createElement('textarea');
+            temp.value = id;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Receipt ID copied: ' + id);
+        }
+
+        function goToTrackFromModal() {
+            const id = document.getElementById('modalReceiptId').textContent;
+            closeModal('orderSuccessModal');
+            switchTab('track');
+            document.getElementById('trackOrderInput').value = id;
+            trackOrder();
+        }
+
+        async function trackOrder() {
+            const rawInput = document.getElementById('trackOrderInput').value.trim();
+            const queryId = rawInput.toUpperCase();
+            const container = document.getElementById('trackResultContainer');
+            if (!queryId) {
+                showToast('Please enter a Receipt ID (e.g. PST-1234) or Roblox Username', 'error');
+                return;
+            }
+
+            container.classList.remove('hidden');
+            container.innerHTML = '<div class="p-4 text-center text-xs font-bold text-slate-500"><i class="fas fa-spinner fa-spin mr-1"></i> Checking order history...</div>';
+
+            let matchedOrders = [];
+            const scriptUrl = getScriptUrl();
+            if (scriptUrl) {
+                try {
+                    const res = await fetch(`${scriptUrl}?action=checkStatus&orderId=${encodeURIComponent(queryId)}`);
+                    const json = await res.json();
+                    if (json.status === 'success') {
+                        if (Array.isArray(json.orders) && json.orders.length > 0) {
+                            matchedOrders = json.orders;
+                        } else if (json.order) {
+                            matchedOrders = [{ ...json.order, status: json.orderStatus || 'PENDING' }];
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Live check fallback:', e);
+                }
+            }
+
+            const localOrders = JSON.parse(localStorage.getItem('pistachigo_orders') || '[]');
+            const cleanQuery = queryId.replace(/^@+/, '');
+
+            if (matchedOrders.length === 0) {
+                matchedOrders = localOrders.filter(o => {
+                    const oid = String(o.orderId || '').toUpperCase();
+                    const rbx = String(o.robloxUsername || '').toUpperCase().replace(/^@+/, '');
+                    const ph = String(o.phone || '').replace(/\D/g, '');
+                    return oid === queryId || (cleanQuery.length >= 3 && rbx === cleanQuery) || (cleanQuery.length >= 7 && ph.endsWith(cleanQuery));
+                });
+            } else {
+                let updatedLocal = [...localOrders];
+                matchedOrders.forEach(remote => {
+                    const idx = updatedLocal.findIndex(l => String(l.orderId).toUpperCase() === String(remote.orderId).toUpperCase());
+                    if (idx >= 0) updatedLocal[idx].status = remote.status;
+                    else updatedLocal.unshift(remote);
+                });
+                localStorage.setItem('pistachigo_orders', JSON.stringify(updatedLocal));
+                renderPurchaseHistory();
+            }
+
+            if (matchedOrders.length === 0) {
+                container.innerHTML = `<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold">No orders found for <strong>${rawInput}</strong>. Try searching with your Receipt ID (e.g. PST-1234) or your exact @RobloxUsername.</div>`;
+                return;
+            }
+
+            container.innerHTML = matchedOrders.map(foundOrder => {
+                const statusUpper = String(foundOrder.status || 'PENDING').toUpperCase();
+                const isSent = statusUpper === 'SENT' || statusUpper === 'COMPLETED' || statusUpper === 'ROBUX SENT' || statusUpper === 'DONE';
+                const isFailed = statusUpper === 'FAKE' || statusUpper === 'FAILED' || statusUpper === 'INVALID' || statusUpper === 'REJECTED';
+                const isBm = currentLang === 'bm';
+                const formattedOrderDate = formatBruneiDateTime(foundOrder.submittedAt);
+
+                let badgeClass = 'bg-amber-100 text-amber-800';
+                let badgeText = isBm ? '⏳ MENGESAHKAN BAYARAN' : '⏳ VERIFYING PAYMENT';
+                let borderClass = 'border-amber-300';
+                let statusNoticeHtml = '';
+
+                if (isSent) {
+                    badgeClass = 'bg-pistachio-100 text-pistachio-800';
+                    badgeText = isBm ? '✅ ROBUX DIHANTAR (Invois Di-emel!)' : '✅ ROBUX SENT (Invoice Emailed!)';
+                    borderClass = 'border-pistachio-400';
+                    statusNoticeHtml = `
+                        <div class="p-3 rounded-2xl bg-pistachio-50 border border-pistachio-200 text-xs text-pistachio-900 font-medium">
+                            <i class="fas fa-envelope-open-text text-pistachio-600 mr-1"></i>
+                            ${isBm
+                                ? `Invois rasmi berwarna merah jambu telah dihantar ke <strong>${foundOrder.email || 'e-mel anda'}</strong>. Sila semak folder <strong>Spam / Junk</strong> jika tiada di Inbox!`
+                                : `Your official pink invoice has been emailed to <strong>${foundOrder.email || 'your inbox'}</strong>. Please check your <strong>Spam / Junk</strong> folder just in case!`}
+                        </div>
+                    `;
+                } else if (isFailed) {
+                    badgeClass = 'bg-rose-100 text-rose-800';
+                    badgeText = isBm ? '❌ BAYARAN GAGAL / TIDAK SAH' : '❌ PAYMENT VERIFICATION FAILED';
+                    borderClass = 'border-rose-400';
+                    statusNoticeHtml = `
+                        <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-900 space-y-2">
+                            <p class="font-extrabold flex items-center gap-1.5">
+                                <i class="fas fa-triangle-exclamation text-rose-600"></i>
+                                <span>${isBm ? 'Pesanan Ditolak — Bukti Pembayaran Tidak Sah / Palsu' : 'Order Rejected — Invalid or Unverified Payment Receipt'}</span>
+                            </p>
+                            <p class="leading-relaxed">
+                                ${isBm
+                                    ? 'Kami tidak dapat mengesahkan pemindahan BIBD / CDM untuk pesanan ini (resit tidak sah, jumlah tidak tepat, atau tiada bayaran diterima). Sila buat pesanan semula dengan tangkapan skrin resit yang sah.'
+                                    : 'We could not verify a valid BIBD / CDM transfer for this order (invalid screenshot, wrong amount, or no payment received). Please place a new order with a valid payment receipt.'}
+                            </p>
+                            <button type="button" onclick="switchTab('order')"
+                                    class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-[11px] inline-flex items-center gap-1.5 transition">
+                                <i class="fas fa-rotate-right"></i>
+                                <span>${isBm ? 'Buat Pesanan Semula dengan Resit Sah' : 'Re-Order with Valid Receipt'}</span>
+                            </button>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="p-4 rounded-2xl bg-white border-2 ${borderClass} space-y-3 mb-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono font-extrabold text-base text-slate-900">${foundOrder.orderId}</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${badgeClass}">${badgeText}</span>
+                        </div>
+                        <div class="text-xs space-y-1.5 text-slate-700 border-t border-slate-100 pt-2.5">
+                            <div class="flex justify-between"><span>Roblox Username:</span><strong>${foundOrder.robloxUsername}</strong></div>
+                            <div class="flex justify-between"><span>Bundle:</span><strong>${foundOrder.packageText}</strong></div>
+                            <div class="flex justify-between"><span>Total Paid:</span><strong>${foundOrder.totalPrice} BND</strong></div>
+                            ${formattedOrderDate ? `<div class="flex justify-between"><span>Order Date:</span><strong>${formattedOrderDate}</strong></div>` : ''}
+                        </div>
+                        ${statusNoticeHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =================================================================
+        // LIVE & PERMANENT REVIEWS MANAGED IN GOOGLE SHEET
+        // =================================================================
+        function maskReviewerName(name) {
+            const clean = String(name || 'Customer').trim();
+            if (clean.length <= 2) return clean.charAt(0) + '*';
+            return clean.charAt(0) + '***' + clean.charAt(clean.length - 1);
+        }
+
+        function setRating(stars) {
+            currentRating = stars;
+            const btns = document.querySelectorAll('#starRatingSelector button');
+            btns.forEach((b, idx) => {
+                b.style.opacity = idx < stars ? '1' : '0.35';
+            });
+        }
+
+        function toggleShowAllReviews() {
+            showAllReviews = !showAllReviews;
+            renderReviews();
+        }
+
+        function renderReviews() {
+            const feed = document.getElementById('reviewsFeed');
+            const toggleWrap = document.getElementById('reviewsToggleWrap');
+            const toggleBtn = document.getElementById('reviewsToggleBtn');
+            if (!feed) return;
+
+            const isBm = currentLang === 'bm';
+            const sheetCache = JSON.parse(localStorage.getItem('pistachigo_sheet_reviews') || 'null');
+            const localAdded = JSON.parse(localStorage.getItem('pistachigo_reviews') || '[]');
+            const allReviews = Array.isArray(sheetCache) && sheetCache.length > 0
+                ? sheetCache
+                : [...localAdded, ...DEFAULT_REVIEWS];
+
+            const visibleReviews = showAllReviews ? allReviews : allReviews.slice(0, 2);
+            feed.innerHTML = visibleReviews.map(r => {
+                const stars = '⭐'.repeat(Math.min(5, Math.max(1, Number(r.rating) || 5)));
+                return `
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-full bg-berry-100 text-berry-700 font-extrabold text-xs flex items-center justify-center">${String(r.name || 'C').charAt(0).toUpperCase()}</span>
+                                <span class="font-extrabold text-xs text-slate-900">${maskReviewerName(r.name)}</span>
+                                <span class="px-2 py-0.5 rounded-full bg-pistachio-100 text-pistachio-800 text-[10px] font-bold">Verified</span>
+                            </div>
+                            <span class="text-xs">${stars}</span>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">${r.text}</p>
+                    </div>
+                `;
+            }).join('');
+
+            const hiddenCount = Math.max(0, allReviews.length - 2);
+            if (toggleWrap && toggleBtn) {
+                if (hiddenCount > 0) {
+                    toggleWrap.classList.remove('hidden');
+                    toggleBtn.innerHTML = showAllReviews
+                        ? `<i class="fas fa-chevron-up"></i> <span>${isBm ? 'Tutup Ulasan Tambahan' : 'Show Less Reviews'}</span>`
+                        : `<i class="fas fa-chevron-down"></i> <span>${isBm ? `Tekan Lagi Ulasan (+${hiddenCount} daripada ${hiddenCount} lagi)` : `Press More Reviews (+${hiddenCount} of ${hiddenCount} more)`}</span>`;
+                } else {
+                    toggleWrap.classList.add('hidden');
+                }
+            }
+        }
+
+        async function loadLiveReviewsFromSheet() {
+            const scriptUrl = getScriptUrl();
+            if (!scriptUrl) return;
+            try {
+                const res = await fetch(`${scriptUrl}?action=getFeedback&_t=${Date.now()}`);
+                const json = await res.json();
+                if (json.status === 'success' && Array.isArray(json.feedbacks)) {
+                    const normalized = json.feedbacks.map(f => ({
+                        name: f.name || 'Customer',
+                        rating: Number(f.rating) || 5,
+                        text: f.comment || f.text || '',
+                        date: f.date || ''
+                    })).filter(f => f.text);
+                    localStorage.setItem('pistachigo_sheet_reviews', JSON.stringify(normalized));
+                    localStorage.removeItem('pistachigo_reviews');
+                    renderReviews();
+                }
+            } catch (err) {
+                console.warn('Could not fetch live reviews:', err);
+            }
+        }
+
+        async function syncFeedbacksSheetNow() {
+            const scriptUrl = getScriptUrl();
+            if (!scriptUrl) {
+                showToast('Set your /exec URL in DEFAULT_SCRIPT_URL inside index.html first!', 'error');
+                return;
+            }
+            showToast('Creating & syncing StoreSettings and Feedbacks tabs...');
+            await loadLiveStoreSettingsFromSheet();
+            await loadLiveReviewsFromSheet();
+            showToast('Google Sheet tabs synced! Refresh your sheet to manage them.');
+        }
+
+        async function loadLiveStoreSettingsFromSheet() {
+            const scriptUrl = getScriptUrl();
+            if (!scriptUrl) return;
+            try {
+                const res = await fetch(`${scriptUrl}?action=getStoreSettings&_t=${Date.now()}`);
+                const json = await res.json();
+                if (json.status === 'success' && json.settings) {
+                    let remoteBibd = String(json.settings.bibd || '00011020115456').trim();
+                    if (remoteBibd === '11020115456') remoteBibd = '00011020115456';
+                    localStorage.setItem('pistachigo_bibd_acc', remoteBibd);
+                    localStorage.setItem('pistachigo_stock_mode', json.settings.stockMode || 'ready');
+                    localStorage.setItem('pistachigo_happy_hour', json.settings.happyHour ? 'true' : 'false');
+                    applyStoreSettings();
+                    renderPackages();
+                }
+            } catch (err) {
+                console.warn('Could not fetch live store settings:', err);
+            }
+        }
+
+        async function submitReview() {
+            const name = document.getElementById('reviewNameInput').value.trim();
+            const text = document.getElementById('reviewTextInput').value.trim();
+            if (!name || !text) {
+                showToast('Please enter your name and review!', 'error');
+                return;
+            }
+            const newRev = { name, rating: currentRating, text };
+            const localReviews = JSON.parse(localStorage.getItem('pistachigo_reviews') || '[]');
+            localReviews.unshift(newRev);
+            localStorage.setItem('pistachigo_reviews', JSON.stringify(localReviews));
+
+            const sheetCache = JSON.parse(localStorage.getItem('pistachigo_sheet_reviews') || 'null');
+            if (Array.isArray(sheetCache)) {
+                sheetCache.unshift(newRev);
+                localStorage.setItem('pistachigo_sheet_reviews', JSON.stringify(sheetCache));
+            }
+
+            document.getElementById('reviewNameInput').value = '';
+            document.getElementById('reviewTextInput').value = '';
+            renderReviews();
+            showToast('Thank you! Your review is live!');
+
+            const scriptUrl = getScriptUrl();
+            if (scriptUrl) {
+                try {
+                    await fetch(scriptUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ action: 'submitFeedback', name, rating: currentRating, comment: text })
+                    });
+                    setTimeout(loadLiveReviewsFromSheet, 1500);
+                } catch (e) {}
+            }
+        }
+
+        // =================================================================
+        // NAVIGATION, LANGUAGE SWITCHER & MODALS
+        // =================================================================
+        function switchTab(tab) {
+            ['order', 'track', 'reviews'].forEach(t => {
+                const sec = document.getElementById('section-' + t);
+                if (sec) sec.classList.toggle('hidden', t !== tab);
+            });
+            if (tab === 'track') renderPurchaseHistory();
+            if (tab === 'reviews') loadLiveReviewsFromSheet();
+        }
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('pistachigo_lang', lang);
+            const dict = I18N[lang] || I18N.en;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.innerHTML = dict[key];
+            });
+
+            const toggleLabel = document.getElementById('langToggleText');
+            if (toggleLabel) toggleLabel.textContent = lang === 'en' ? 'EN | BM' : 'BM | EN';
+
+            const custNameInput = document.getElementById('custName');
+            if (custNameInput) custNameInput.placeholder = lang === 'bm' ? 'cth. Qistina' : 'e.g. Qistina';
+
+            selectPaymentMethod(selectedPaymentMethod);
+            applyStoreSettings();
+            renderPackages();
+            renderPurchaseHistory();
+            renderReviews();
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === 'en' ? 'bm' : 'en');
+        }
+
+        function chooseWelcomeLanguage(lang) {
+            localStorage.setItem('pistachigo_lang_chosen', 'true');
+            applyLanguage(lang);
+            closeModal('languageWelcomeModal');
+            openHowToOrderModal();
+        }
+
+        function openHowToOrderModal() {
+            document.getElementById('howToOrderModal').classList.remove('hidden');
+        }
+
+        function openTutorialModal() {
+            document.getElementById('tutorialModal').classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
+        }
+
+        // =================================================================
+        // OWNER PIN & STORE SETTINGS
+        // =================================================================
+        function handleLogoTap() {
+            logoTapCount++;
+            clearTimeout(logoTapTimer);
+            logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1200);
+            if (logoTapCount >= 2) {
+                logoTapCount = 0;
+                if (localStorage.getItem('pistachigo_admin_unlocked') === 'true') {
+                    document.getElementById('adminQuickBar').classList.remove('hidden');
+                } else {
+                    document.getElementById('adminPinInput').value = '';
+                    document.getElementById('adminPinModal').classList.remove('hidden');
+                }
+            }
+        }
+
+        function verifyAdminPin() {
+            const val = document.getElementById('adminPinInput').value.trim();
+            if (val === ADMIN_PIN_CODE) {
+                localStorage.setItem('pistachigo_admin_unlocked', 'true');
+                closeModal('adminPinModal');
+                document.getElementById('adminQuickBar').classList.remove('hidden');
+                showToast('Owner Mode Unlocked! 👑');
+            } else {
+                showToast('Incorrect Owner PIN!', 'error');
+            }
+        }
+
+        function lockAdminMode() {
+            localStorage.removeItem('pistachigo_admin_unlocked');
+            document.getElementById('adminQuickBar').classList.add('hidden');
+            showToast('Owner Mode Locked');
+        }
+
+        function openStockModal() {
+            let savedBibd = (localStorage.getItem('pistachigo_bibd_acc') || '').trim();
+            if (!savedBibd || savedBibd === '11020115456') savedBibd = '00011020115456';
+            document.getElementById('adminBibdInput').value = savedBibd;
+            document.getElementById('adminStockMode').value = localStorage.getItem('pistachigo_stock_mode') || 'ready';
+            document.getElementById('adminHappyHourCheck').checked = isHappyHourActive();
+            document.getElementById('stockModal').classList.remove('hidden');
+        }
+
+        async function saveAdminSettings() {
+            const bibd = document.getElementById('adminBibdInput').value.trim() || '00011020115456';
+            const mode = document.getElementById('adminStockMode').value;
+            const happy = document.getElementById('adminHappyHourCheck').checked;
+
+            localStorage.setItem('pistachigo_bibd_acc', bibd);
+            localStorage.setItem('pistachigo_stock_mode', mode);
+            localStorage.setItem('pistachigo_happy_hour', happy ? 'true' : 'false');
+
+            applyStoreSettings();
+            renderPackages();
+            closeModal('stockModal');
+
+            const scriptUrl = getScriptUrl();
+            if (scriptUrl) {
+                showToast('Syncing live status to all devices...');
+                try {
+                    await fetch(scriptUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'saveStoreSettings',
+                            pin: ADMIN_PIN_CODE,
+                            bibd,
+                            stockMode: mode,
+                            happyHour: happy
+                        })
+                    });
+                    showToast('Live status & Happy Hour updated for all phones! 🎉');
+                } catch (e) {
+                    showToast('Saved locally (check sheet connection)', 'error');
+                }
+            } else {
+                showToast('Saved locally! Add your /exec URL in DEFAULT_SCRIPT_URL to sync across phones.');
+            }
+        }
+
+        function openSetupModal() {
+            document.getElementById('setupModal').classList.remove('hidden');
+        }
+
+        function saveScriptUrl() {
+            const url = document.getElementById('scriptUrlInput').value.trim();
+            localStorage.setItem('pistachigo_script_url', url);
+            showToast('Google Apps Script URL saved!');
+            loadLiveReviewsFromSheet();
+        }
+
+        function copyAppsScript() {
+            const code = document.getElementById('appsScriptCode').textContent;
+            const temp = document.createElement('textarea');
+            temp.value = code;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Apps Script copied! Paste into Google Sheets & deploy.');
+        }
+
+        function applyStoreSettings() {
+            let bibd = (localStorage.getItem('pistachigo_bibd_acc') || '').trim();
+            if (!bibd || bibd === '11020115456') bibd = '00011020115456';
+            localStorage.setItem('pistachigo_bibd_acc', bibd);
+            const mode = localStorage.getItem('pistachigo_stock_mode') || 'ready';
+            const happy = isHappyHourActive();
+            const isBm = currentLang === 'bm';
+
+            const bibdEl = document.getElementById('bibdAccountNumber');
+            if (bibdEl) bibdEl.textContent = bibd;
+
+            const dot = document.getElementById('stockPulseDot');
+            const text = document.getElementById('stockStatusText');
+            const badge = document.getElementById('happyHourBadge');
+
+            if (badge) badge.classList.toggle('hidden', !happy);
+
+            if (dot && text) {
+                dot.className = 'w-3.5 h-3.5 rounded-full animate-pulse shrink-0';
+                if (mode === 'low') {
+                    dot.classList.add('bg-amber-500');
+                    text.textContent = isBm ? 'Stok Terhad • Pakej Terhad' : 'Low Stock • Limited Packs Available';
+                } else if (mode === 'away') {
+                    dot.classList.add('bg-rose-500');
+                    text.textContent = isBm ? 'Sedang Tiada • Penghantaran Sedikit Lewat' : 'Away Right Now • Slower Delivery';
+                } else if (mode === 'restocking') {
+                    dot.classList.add('bg-orange-500');
+                    text.textContent = isBm ? 'Sedang Menambah Stok • Akan Kembali' : 'Restocking Soon • Back Shortly';
+                } else {
+                    dot.classList.add('bg-pistachio-500');
+                    text.textContent = isBm ? 'Stok Sedia • Penghantaran Pantas (5 min – 1 jam)' : 'Ready Stock • Fast Delivery (5 mins – 1 hr)';
+                }
+            }
+        }
+
+        // =================================================================
+        // INITIALIZE ON PAGE LOAD
+        // =================================================================
+        window.onload = function () {
+            if (localStorage.getItem('pistachigo_admin_unlocked') === 'true') {
+                document.getElementById('adminQuickBar').classList.remove('hidden');
+            }
+
+            applyLanguage(currentLang);
+            loadLiveStoreSettingsFromSheet();
+            loadLiveReviewsFromSheet();
+
+            // Always show the Select Language welcome popup on page load
+            document.getElementById('languageWelcomeModal').classList.remove('hidden');
+        };
+    </script>
+</body>
+</html>
