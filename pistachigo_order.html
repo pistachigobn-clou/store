@@ -188,31 +188,49 @@
         <!-- ============================================================== -->
         <section id="section-order" class="space-y-6">
 
-            <!-- Live Stock & Delivery Schedule Banner (High Contrast) -->
-            <div class="rounded-3xl p-4 sm:p-5 space-y-3 bg-slate-900 border-2 border-pistachio-400 shadow-lg">
-                <div class="flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                        <span id="stockPulseDot" class="w-4 h-4 rounded-full bg-pistachio-400 animate-pulse shrink-0 ring-4 ring-pistachio-400/30"></span>
-                        <div>
-                            <p data-i18n="stockStatusLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-pistachio-300">Live Stock Status</p>
-                            <p id="stockStatusText" class="text-sm sm:text-base font-extrabold text-white">Ready Stock Delivery (7:00 PM – 9:00 PM)</p>
+            <!-- Live Stock, Availability, WhatsApp Business & Channel Card -->
+            <div class="rounded-3xl p-4 sm:p-5 space-y-2.5 bg-white border-2 border-slate-200 shadow-sm">
+                <!-- Row 1: Live Stock Status (Color-coded by mode) -->
+                <div id="stockStatusRow" class="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border-2 bg-pistachio-50 border-pistachio-300 text-pistachio-950 transition-colors">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span id="stockPulseDot" class="w-3.5 h-3.5 rounded-full bg-pistachio-500 animate-pulse shrink-0 ring-4 ring-pistachio-500/20"></span>
+                        <div class="min-w-0">
+                            <p data-i18n="stockStatusLabel" class="text-[10px] font-extrabold uppercase tracking-wider opacity-80">Live Stock Status</p>
+                            <p id="stockStatusText" class="text-sm sm:text-base font-extrabold truncate">Ready Stock • Delivery 7:00 PM – 9:00 PM</p>
                         </div>
                     </div>
-                    <span id="happyHourBadge" class="hidden px-3 py-1 rounded-full bg-berry-500 text-white font-extrabold text-[11px] animate-bounce shrink-0 shadow">
-                        🎉 HAPPY HOUR ON!
+                    <span id="happyHourBadge" class="hidden px-3 py-1 rounded-full bg-berry-600 text-white font-extrabold text-[11px] shrink-0 shadow-sm">
+                        🎉 HAPPY HOUR
                     </span>
                 </div>
 
-                <!-- Work hours notice (High Contrast, Concise) -->
-                <div class="flex items-start gap-2.5 px-3.5 py-3 rounded-2xl bg-amber-400 border-2 border-amber-300 text-xs sm:text-sm text-slate-950 font-bold leading-snug shadow-sm">
-                    <i class="fas fa-clock text-slate-950 mt-0.5 shrink-0 text-base"></i>
-                    <span data-i18n="soloOwnerNote">Managed by 1 person. I'm away at work — thanks for your patience!</span>
+                <!-- Row 2: Availability / Schedule Notice (Color-coded by availability mode) -->
+                <div id="availabilityRow" class="flex items-start gap-3 px-4 py-3 rounded-2xl border bg-slate-50 border-slate-200 text-xs sm:text-sm text-slate-800 font-semibold leading-snug transition-colors">
+                    <i id="availabilityIcon" class="fas fa-calendar-check text-pistachio-600 mt-0.5 shrink-0 text-base"></i>
+                    <span id="availabilityText" data-i18n="soloOwnerNote">I’m currently at work (8 AM – 5 PM), so Robux delivery times may vary (12–2 PM, 4–6 PM, or 7–9 PM). All orders placed today will still be delivered today—thank you for your patience!</span>
                 </div>
 
-                <!-- WhatsApp Channel Promo Banner -->
+                <!-- Row 3: WhatsApp Business Enquiries -->
+                <a href="https://wa.me/6737224066" target="_blank" rel="noopener"
+                   class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-200 transition group">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-base shrink-0">
+                            <i class="fab fa-whatsapp"></i>
+                        </span>
+                        <div class="min-w-0">
+                            <p data-i18n="waBusinessLabel" class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">WhatsApp Business Enquiries</p>
+                            <p class="text-xs sm:text-sm font-extrabold text-slate-900">+673 7224066</p>
+                        </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-900 group-hover:bg-emerald-600 text-white font-extrabold text-[11px] shrink-0 transition">
+                        <span data-i18n="btnChat">Chat</span> <i class="fas fa-arrow-up-right-from-square ml-0.5"></i>
+                    </span>
+                </a>
+
+                <!-- Row 4: WhatsApp Channel -->
                 <a href="https://whatsapp.com/channel/0029VbA48nlBqbr98KsmHt2C" target="_blank" rel="noopener"
-                   class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 transition group">
-                    <div class="flex items-center gap-2.5">
+                   class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-emerald-50/80 hover:bg-emerald-100/80 border border-emerald-200 transition group">
+                    <div class="flex items-center gap-2.5 min-w-0">
                         <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-base shrink-0">
                             <i class="fab fa-whatsapp"></i>
                         </span>
@@ -543,7 +561,7 @@
     <!-- Footer -->
     <footer class="border-t border-slate-200 bg-white py-5 px-4 text-center text-xs text-slate-500 space-y-1">
         <p class="font-bold text-slate-700">Pistachigo Brunei • Topup Robux</p>
-        <p>TikTok: @pistachig0 • Instagram: @pistachigo.bn • Email: pistachigobn@gmail.com</p>
+        <p>WhatsApp Business: +673 7224066 • TikTok: @pistachig0 • Instagram: @pistachigo.bn • Email: pistachigobn@gmail.com</p>
     </footer>
 
     <!-- ================================================================== -->
@@ -759,15 +777,29 @@
                     <input type="text" id="adminBibdInput" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono font-bold">
                 </div>
                 <div>
-                    <label class="block font-bold text-slate-700 mb-1">Stock Status Mode</label>
+                    <label class="block font-bold text-slate-700 mb-1">Live Stock Status (Row Color)</label>
                     <select id="adminStockMode" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold">
-                        <option value="ready_12_2">🟢 Ready Stock Delivery (12:00 PM – 2:00 PM)</option>
-                        <option value="ready_4_6">🟢 Ready Stock Delivery (4:00 PM – 6:00 PM)</option>
-                        <option value="ready_7_9">🟢 Ready Stock Delivery (7:00 PM – 9:00 PM)</option>
-                        <option value="low">🟡 Low Stock (Limited Packs)</option>
-                        <option value="away">🔴 Away Right Now • Delayed Delivery</option>
-                        <option value="restocking">🟠 Restocking Soon</option>
+                        <option value="ready_12_2">🟢 Ready Stock • Delivery 12:00 PM – 2:00 PM</option>
+                        <option value="ready_4_6">🟢 Ready Stock • Delivery 4:00 PM – 6:00 PM</option>
+                        <option value="ready_7_9">🟢 Ready Stock • Delivery 7:00 PM – 9:00 PM</option>
+                        <option value="low">🟡 Low Stock • Limited Packs</option>
+                        <option value="restocking">🟠 Restocking • Back Shortly</option>
+                        <option value="away">🔴 Away • Delivery Paused</option>
                     </select>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Availability / Notice Mode</label>
+                    <select id="adminAvailMode" onchange="toggleCustomAvailInput()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold">
+                        <option value="available">Available Now • Fast Processing</option>
+                        <option value="work_split">At Work (8 AM – 5 PM) • Same-Day Delivery (12–2, 4–6, or 7–9 PM)</option>
+                        <option value="trip_family">Away / Family Time • Queued for Next Delivery</option>
+                        <option value="custom">Custom Notice</option>
+                    </select>
+                </div>
+                <div id="adminCustomAvailWrap" class="hidden">
+                    <label class="block font-bold text-slate-700 mb-1">Custom Notice Text</label>
+                    <input type="text" id="adminCustomAvailInput" placeholder="e.g. Processing orders after 7 PM tonight."
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-semibold">
                 </div>
                 <div class="flex items-center justify-between p-3 rounded-xl bg-berry-50 border border-berry-200">
                     <span class="font-bold text-berry-900">Enable Happy Hour Bonus Robux?</span>
@@ -1209,7 +1241,12 @@ function jsonResponse(obj) {
                 navReviews: 'Reviews',
                 nav2sv: '2SV Guide',
                 stockStatusLabel: 'Live Stock Status',
-                soloOwnerNote: "Managed by 1 person. I'm away at work — thanks for your patience!",
+                soloOwnerNote: 'I’m currently at work (8 AM – 5 PM), so Robux delivery times may vary (12–2 PM, 4–6 PM, or 7–9 PM). All orders placed today will still be delivered today—thank you for your patience!',
+                availAvailable: 'I’m available now! Orders are being processed right away.',
+                availWorkSplit: 'I’m currently at work (8 AM – 5 PM), so Robux delivery times may vary (12–2 PM, 4–6 PM, or 7–9 PM). All orders placed today will still be delivered today—thank you for your patience!',
+                availTripFamily: 'I’m currently away for family time. Your order is safely queued and will be delivered once I’m back. Thank you for your patience!',
+                waBusinessLabel: 'WhatsApp Business Enquiries',
+                btnChat: 'Chat',
                 waChannelPromo: 'Join our WhatsApp Channel for Happy Hour timings, promos & giveaways!',
                 btnJoinChannel: 'Join',
                 step1Title: 'Choose Your Robux Pack',
@@ -1280,7 +1317,12 @@ function jsonResponse(obj) {
                 navReviews: 'Ulasan',
                 nav2sv: 'Panduan 2SV',
                 stockStatusLabel: 'Status Stok Semasa',
-                soloOwnerNote: 'Diuruskan oleh 1 orang. Saya sedang bekerja — terima kasih atas kesabaran anda!',
+                soloOwnerNote: 'Saya sedang bekerja (8 AM – 5 PM), jadi waktu penghantaran Robux mungkin berbeza (12–2 PM, 4–6 PM, atau 7–9 PM). Setiap pesanan hari ini tetap akan dihantar hari ini—terima kasih atas kesabaran anda!',
+                availAvailable: 'Saya sedang tersedia sekarang! Pesanan diproses dengan segera.',
+                availWorkSplit: 'Saya sedang bekerja (8 AM – 5 PM), jadi waktu penghantaran Robux mungkin berbeza (12–2 PM, 4–6 PM, atau 7–9 PM). Setiap pesanan hari ini tetap akan dihantar hari ini—terima kasih atas kesabaran anda!',
+                availTripFamily: 'Saya sedang meluangkan masa bersama keluarga. Pesanan anda direkod dengan selamat dan akan dihantar selepas saya kembali. Terima kasih atas kesabaran anda!',
+                waBusinessLabel: 'Pertanyaan WhatsApp Business',
+                btnChat: 'Mesej',
                 waChannelPromo: 'Sertai Saluran WhatsApp kami untuk waktu Happy Hour, promo & giveaway!',
                 btnJoinChannel: 'Sertai',
                 step1Title: 'Pilih Pakej Robux Anda',
@@ -2158,12 +2200,23 @@ function jsonResponse(obj) {
             showToast('Owner Mode Locked');
         }
 
+        function toggleCustomAvailInput() {
+            const mode = document.getElementById('adminAvailMode').value;
+            document.getElementById('adminCustomAvailWrap').classList.toggle('hidden', mode !== 'custom');
+        }
+
         function openStockModal() {
             let savedBibd = (localStorage.getItem('pistachigo_bibd_acc') || '').trim();
             if (!savedBibd || savedBibd === '11020115456') savedBibd = '00011020115456';
             document.getElementById('adminBibdInput').value = savedBibd;
             const savedMode = localStorage.getItem('pistachigo_stock_mode') || 'ready_7_9';
             document.getElementById('adminStockMode').value = savedMode === 'ready' ? 'ready_7_9' : savedMode;
+
+            const availMode = localStorage.getItem('pistachigo_avail_mode') || 'work_split';
+            document.getElementById('adminAvailMode').value = availMode;
+            document.getElementById('adminCustomAvailInput').value = localStorage.getItem('pistachigo_avail_custom') || '';
+            toggleCustomAvailInput();
+
             document.getElementById('adminHappyHourCheck').checked = isHappyHourActive();
             document.getElementById('stockModal').classList.remove('hidden');
         }
@@ -2171,10 +2224,14 @@ function jsonResponse(obj) {
         async function saveAdminSettings() {
             const bibd = document.getElementById('adminBibdInput').value.trim() || '00011020115456';
             const mode = document.getElementById('adminStockMode').value;
+            const availMode = document.getElementById('adminAvailMode').value;
+            const availCustom = document.getElementById('adminCustomAvailInput').value.trim();
             const happy = document.getElementById('adminHappyHourCheck').checked;
 
             localStorage.setItem('pistachigo_bibd_acc', bibd);
             localStorage.setItem('pistachigo_stock_mode', mode);
+            localStorage.setItem('pistachigo_avail_mode', availMode);
+            localStorage.setItem('pistachigo_avail_custom', availCustom);
             localStorage.setItem('pistachigo_happy_hour', happy ? 'true' : 'false');
 
             applyStoreSettings();
@@ -2194,6 +2251,8 @@ function jsonResponse(obj) {
                             pin: ADMIN_PIN_CODE,
                             bibd,
                             stockMode: mode,
+                            availMode,
+                            availCustom,
                             happyHour: happy
                         })
                     });
@@ -2208,13 +2267,6 @@ function jsonResponse(obj) {
 
         function openSetupModal() {
             document.getElementById('setupModal').classList.remove('hidden');
-        }
-
-        function saveScriptUrl() {
-            const url = document.getElementById('scriptUrlInput').value.trim();
-            localStorage.setItem('pistachigo_script_url', url);
-            showToast('Google Apps Script URL saved!');
-            loadLiveReviewsFromSheet();
         }
 
         function copyAppsScript() {
@@ -2233,44 +2285,74 @@ function jsonResponse(obj) {
             if (!bibd || bibd === '11020115456') bibd = '00011020115456';
             localStorage.setItem('pistachigo_bibd_acc', bibd);
             const mode = localStorage.getItem('pistachigo_stock_mode') || 'ready_7_9';
+            const availMode = localStorage.getItem('pistachigo_avail_mode') || 'work_split';
+            const availCustom = localStorage.getItem('pistachigo_avail_custom') || '';
             const happy = isHappyHourActive();
             const isBm = currentLang === 'bm';
+            const dict = I18N[currentLang] || I18N.en;
 
             const bibdEl = document.getElementById('bibdAccountNumber');
             if (bibdEl) bibdEl.textContent = bibd;
 
-            const dot = document.getElementById('stockPulseDot');
-            const text = document.getElementById('stockStatusText');
             const badge = document.getElementById('happyHourBadge');
-
             if (badge) badge.classList.toggle('hidden', !happy);
 
-            if (dot && text) {
-                dot.className = 'w-4 h-4 rounded-full animate-pulse shrink-0 ring-4';
+            const row = document.getElementById('stockStatusRow');
+            const dot = document.getElementById('stockPulseDot');
+            const text = document.getElementById('stockStatusText');
+
+            if (row && dot && text) {
+                row.className = 'flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border-2 transition-colors';
+                dot.className = 'w-3.5 h-3.5 rounded-full animate-pulse shrink-0 ring-4';
+
                 if (mode === 'ready_12_2') {
-                    dot.classList.add('bg-pistachio-400', 'ring-pistachio-400/30');
-                    text.textContent = isBm
-                        ? 'Stok Sedia • Penghantaran (12:00 PM – 2:00 PM)'
-                        : 'Ready Stock Delivery (12:00 PM – 2:00 PM)';
+                    row.classList.add('bg-pistachio-50', 'border-pistachio-300', 'text-pistachio-950');
+                    dot.classList.add('bg-pistachio-500', 'ring-pistachio-500/20');
+                    text.textContent = isBm ? 'Stok Sedia • Penghantaran 12:00 PM – 2:00 PM' : 'Ready Stock • Delivery 12:00 PM – 2:00 PM';
                 } else if (mode === 'ready_4_6') {
-                    dot.classList.add('bg-pistachio-400', 'ring-pistachio-400/30');
-                    text.textContent = isBm
-                        ? 'Stok Sedia • Penghantaran (4:00 PM – 6:00 PM)'
-                        : 'Ready Stock Delivery (4:00 PM – 6:00 PM)';
+                    row.classList.add('bg-pistachio-50', 'border-pistachio-300', 'text-pistachio-950');
+                    dot.classList.add('bg-pistachio-500', 'ring-pistachio-500/20');
+                    text.textContent = isBm ? 'Stok Sedia • Penghantaran 4:00 PM – 6:00 PM' : 'Ready Stock • Delivery 4:00 PM – 6:00 PM';
                 } else if (mode === 'low') {
-                    dot.classList.add('bg-amber-400', 'ring-amber-400/30');
+                    row.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-950');
+                    dot.classList.add('bg-amber-500', 'ring-amber-500/20');
                     text.textContent = isBm ? 'Stok Terhad • Pakej Terhad' : 'Low Stock • Limited Packs';
-                } else if (mode === 'away') {
-                    dot.classList.add('bg-rose-500', 'ring-rose-500/30');
-                    text.textContent = isBm ? 'Sedang Tiada • Penghantaran Sedikit Lewat' : 'Away Right Now • Delayed Delivery';
                 } else if (mode === 'restocking') {
-                    dot.classList.add('bg-orange-400', 'ring-orange-400/30');
-                    text.textContent = isBm ? 'Sedang Menambah Stok • Akan Kembali' : 'Restocking Soon • Back Shortly';
+                    row.classList.add('bg-orange-50', 'border-orange-300', 'text-orange-950');
+                    dot.classList.add('bg-orange-500', 'ring-orange-500/20');
+                    text.textContent = isBm ? 'Sedang Menambah Stok • Kembali Segera' : 'Restocking • Back Shortly';
+                } else if (mode === 'away') {
+                    row.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+                    dot.classList.add('bg-rose-500', 'ring-rose-500/20');
+                    text.textContent = isBm ? 'Sedang Tiada • Penghantaran Ditangguh' : 'Away • Delivery Paused';
                 } else {
-                    dot.classList.add('bg-pistachio-400', 'ring-pistachio-400/30');
-                    text.textContent = isBm
-                        ? 'Stok Sedia • Penghantaran (7:00 PM – 9:00 PM)'
-                        : 'Ready Stock Delivery (7:00 PM – 9:00 PM)';
+                    row.classList.add('bg-pistachio-50', 'border-pistachio-300', 'text-pistachio-950');
+                    dot.classList.add('bg-pistachio-500', 'ring-pistachio-500/20');
+                    text.textContent = isBm ? 'Stok Sedia • Penghantaran 7:00 PM – 9:00 PM' : 'Ready Stock • Delivery 7:00 PM – 9:00 PM';
+                }
+            }
+
+            const availRow = document.getElementById('availabilityRow');
+            const availIcon = document.getElementById('availabilityIcon');
+            const availText = document.getElementById('availabilityText');
+            if (availRow && availIcon && availText) {
+                availRow.className = 'flex items-start gap-3 px-4 py-3 rounded-2xl border text-xs sm:text-sm font-semibold leading-snug transition-colors';
+                if (availMode === 'available') {
+                    availRow.classList.add('bg-pistachio-50/70', 'border-pistachio-200', 'text-slate-800');
+                    availIcon.className = 'fas fa-circle-check text-pistachio-600 mt-0.5 shrink-0 text-base';
+                    availText.textContent = dict.availAvailable;
+                } else if (availMode === 'trip_family') {
+                    availRow.classList.add('bg-amber-50/80', 'border-amber-200', 'text-slate-800');
+                    availIcon.className = 'fas fa-plane-departure text-amber-600 mt-0.5 shrink-0 text-base';
+                    availText.textContent = dict.availTripFamily;
+                } else if (availMode === 'custom' && availCustom) {
+                    availRow.classList.add('bg-slate-50', 'border-slate-200', 'text-slate-800');
+                    availIcon.className = 'fas fa-info-circle text-berry-600 mt-0.5 shrink-0 text-base';
+                    availText.textContent = availCustom;
+                } else {
+                    availRow.classList.add('bg-slate-50', 'border-slate-200', 'text-slate-800');
+                    availIcon.className = 'fas fa-calendar-check text-pistachio-600 mt-0.5 shrink-0 text-base';
+                    availText.textContent = dict.availWorkSplit;
                 }
             }
         }
