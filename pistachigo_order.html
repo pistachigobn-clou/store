@@ -1355,10 +1355,32 @@
                 try {
                     const res = await fetch(`${scriptUrl}?action=checkStatus&orderId=${encodeURIComponent(queryId)}`);
                     const json = await res.json();
-                    if (json.status === 'success') matchedOrders = Array.isArray(json.orders) && json.orders.length > 0 ? json.orders : (json.order ? [{ ...json.order, status: json.orderStatus || 'PENDING' }] : []);
+                    if (json.status === 'success') {
+                        matchedOrders = Array.isArray(json.orders) && json.orders.length > 0
+                            ? json.orders
+                            : (json.order ? [{ ...json.order, status: json.orderStatus || 'PENDING' }] : []);
+                    }
                 } catch (e) {}
             }
-            const localOrders = JSON.parse(localStorage.getItem('pistachigo_orders') || '[]');
+
+            // Sync live status from Google Sheet back into localStorage Purchase History
+            let localOrders = JSON.parse(localStorage.getItem('pistachigo_orders') || '[]');
+            if (matchedOrders.length > 0) {
+                let historyUpdated = false;
+                localOrders = localOrders.map(saved => {
+                    const liveMatch = matchedOrders.find(m => String(m.orderId || '').toUpperCase() === String(saved.orderId || '').toUpperCase());
+                    if (liveMatch && liveMatch.status && String(saved.status || '').toUpperCase() !== String(liveMatch.status).toUpperCase()) {
+                        historyUpdated = true;
+                        return { ...saved, status: liveMatch.status };
+                    }
+                    return saved;
+                });
+                if (historyUpdated) {
+                    localStorage.setItem('pistachigo_orders', JSON.stringify(localOrders));
+                    renderPurchaseHistory();
+                }
+            }
+
             const cleanQuery = queryId.replace(/^@+/, '');
             if (matchedOrders.length === 0) {
                 matchedOrders = localOrders.filter(o => String(o.orderId || '').toUpperCase() === queryId || (cleanQuery.length >= 3 && String(o.robloxUsername || '').toUpperCase().replace(/^@+/, '') === cleanQuery));
