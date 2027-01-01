@@ -195,7 +195,7 @@
                         <span id="stockPulseDot" class="w-4 h-4 rounded-full bg-pistachio-400 animate-pulse shrink-0 ring-4 ring-pistachio-400/30"></span>
                         <div>
                             <p data-i18n="stockStatusLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-pistachio-300">Live Stock Status</p>
-                            <p id="stockStatusText" class="text-sm sm:text-base font-extrabold text-white">Ready Stock • Robux Delivery (7:00 PM – 9:00 PM)</p>
+                            <p id="stockStatusText" class="text-sm sm:text-base font-extrabold text-white">Ready Stock Delivery (7:00 PM – 9:00 PM)</p>
                         </div>
                     </div>
                     <span id="happyHourBadge" class="hidden px-3 py-1 rounded-full bg-berry-500 text-white font-extrabold text-[11px] animate-bounce shrink-0 shadow">
@@ -203,10 +203,10 @@
                     </span>
                 </div>
 
-                <!-- Work hours & Robux delivery notice (High Contrast) -->
+                <!-- Work hours notice (High Contrast, Concise) -->
                 <div class="flex items-start gap-2.5 px-3.5 py-3 rounded-2xl bg-amber-400 border-2 border-amber-300 text-xs sm:text-sm text-slate-950 font-bold leading-snug shadow-sm">
                     <i class="fas fa-clock text-slate-950 mt-0.5 shrink-0 text-base"></i>
-                    <span data-i18n="soloOwnerNote">Please note: This store is managed by 1 person only. I am away for work from 8:00 AM – 5:00 PM. Robux delivery is processed around 7:00 PM – 9:00 PM every night. Thank you for your patience!</span>
+                    <span data-i18n="soloOwnerNote">Managed by 1 person. I'm away at work — thanks for your patience!</span>
                 </div>
 
                 <!-- WhatsApp Channel Promo Banner -->
@@ -761,9 +761,11 @@
                 <div>
                     <label class="block font-bold text-slate-700 mb-1">Stock Status Mode</label>
                     <select id="adminStockMode" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold">
-                        <option value="ready">🟢 Ready Stock (Robux Delivery 7:00 PM – 9:00 PM)</option>
+                        <option value="ready_12_2">🟢 Ready Stock Delivery (12:00 PM – 2:00 PM)</option>
+                        <option value="ready_4_6">🟢 Ready Stock Delivery (4:00 PM – 6:00 PM)</option>
+                        <option value="ready_7_9">🟢 Ready Stock Delivery (7:00 PM – 9:00 PM)</option>
                         <option value="low">🟡 Low Stock (Limited Packs)</option>
-                        <option value="away">🔴 Away Right Now • Delayed Robux Delivery</option>
+                        <option value="away">🔴 Away Right Now • Delayed Delivery</option>
                         <option value="restocking">🟠 Restocking Soon</option>
                     </select>
                 </div>
@@ -838,7 +840,7 @@ function doPost(e) {
       cfgSheet.appendRow(["BIBD Account", "Stock Mode", "Happy Hour", "Updated At"]);
       cfgSheet.appendRow([
         "'" + String(data.bibd || "00011020115456"),
-        String(data.stockMode || "ready"),
+        String(data.stockMode || "ready_7_9"),
         data.happyHour ? "TRUE" : "FALSE",
         new Date().toLocaleString("en-GB", { timeZone: "Asia/Brunei" })
       ]);
@@ -957,7 +959,7 @@ function doGet(e) {
       if (!cfgSheet) {
         cfgSheet = ss.insertSheet("StoreSettings");
         cfgSheet.appendRow(["BIBD Account", "Stock Mode", "Happy Hour", "Updated At"]);
-        cfgSheet.appendRow(["'00011020115456", "ready", "FALSE", new Date().toLocaleString("en-GB", { timeZone: "Asia/Brunei" })]);
+        cfgSheet.appendRow(["'00011020115456", "ready_7_9", "FALSE", new Date().toLocaleString("en-GB", { timeZone: "Asia/Brunei" })]);
       }
       const vals = cfgSheet.getRange(2, 1, 1, 3).getDisplayValues()[0];
       let bibdVal = String(vals[0] || "00011020115456").replace(/^'+/, "").trim();
@@ -966,7 +968,7 @@ function doGet(e) {
         status: "success",
         settings: {
           bibd: bibdVal || "00011020115456",
-          stockMode: (vals[1] || "ready").toLowerCase(),
+          stockMode: (vals[1] || "ready_7_9").toLowerCase(),
           happyHour: String(vals[2] || "FALSE").toUpperCase() === "TRUE"
         }
       });
@@ -1196,6 +1198,7 @@ function jsonResponse(obj) {
         let pendingDeleteAction = null;
         let logoTapCount = 0;
         let logoTapTimer = null;
+
         // =================================================================
         const I18N = {
             en: {
@@ -1206,7 +1209,7 @@ function jsonResponse(obj) {
                 navReviews: 'Reviews',
                 nav2sv: '2SV Guide',
                 stockStatusLabel: 'Live Stock Status',
-                soloOwnerNote: 'Please note: This store is managed by 1 person only. I am away for work from 8:00 AM – 5:00 PM. Robux delivery is processed around 7:00 PM – 9:00 PM every night. Thank you for your patience!',
+                soloOwnerNote: "Managed by 1 person. I'm away at work — thanks for your patience!",
                 waChannelPromo: 'Join our WhatsApp Channel for Happy Hour timings, promos & giveaways!',
                 btnJoinChannel: 'Join',
                 step1Title: 'Choose Your Robux Pack',
@@ -1277,7 +1280,7 @@ function jsonResponse(obj) {
                 navReviews: 'Ulasan',
                 nav2sv: 'Panduan 2SV',
                 stockStatusLabel: 'Status Stok Semasa',
-                soloOwnerNote: 'Nota penting: Kedai ini diuruskan oleh 1 orang sahaja. Saya bekerja dari 8:00 AM – 5:00 PM. Penghantaran Robux akan diproses sekitar 7:00 PM – 9:00 PM setiap malam. Terima kasih atas kesabaran anda!',
+                soloOwnerNote: 'Diuruskan oleh 1 orang. Saya sedang bekerja — terima kasih atas kesabaran anda!',
                 waChannelPromo: 'Sertai Saluran WhatsApp kami untuk waktu Happy Hour, promo & giveaway!',
                 btnJoinChannel: 'Sertai',
                 step1Title: 'Pilih Pakej Robux Anda',
@@ -2013,7 +2016,7 @@ function jsonResponse(obj) {
                     let remoteBibd = String(json.settings.bibd || '00011020115456').trim();
                     if (remoteBibd === '11020115456') remoteBibd = '00011020115456';
                     localStorage.setItem('pistachigo_bibd_acc', remoteBibd);
-                    localStorage.setItem('pistachigo_stock_mode', json.settings.stockMode || 'ready');
+                    localStorage.setItem('pistachigo_stock_mode', json.settings.stockMode || 'ready_7_9');
                     localStorage.setItem('pistachigo_happy_hour', json.settings.happyHour ? 'true' : 'false');
                     applyStoreSettings();
                     renderPackages();
@@ -2159,7 +2162,8 @@ function jsonResponse(obj) {
             let savedBibd = (localStorage.getItem('pistachigo_bibd_acc') || '').trim();
             if (!savedBibd || savedBibd === '11020115456') savedBibd = '00011020115456';
             document.getElementById('adminBibdInput').value = savedBibd;
-            document.getElementById('adminStockMode').value = localStorage.getItem('pistachigo_stock_mode') || 'ready';
+            const savedMode = localStorage.getItem('pistachigo_stock_mode') || 'ready_7_9';
+            document.getElementById('adminStockMode').value = savedMode === 'ready' ? 'ready_7_9' : savedMode;
             document.getElementById('adminHappyHourCheck').checked = isHappyHourActive();
             document.getElementById('stockModal').classList.remove('hidden');
         }
@@ -2228,7 +2232,7 @@ function jsonResponse(obj) {
             let bibd = (localStorage.getItem('pistachigo_bibd_acc') || '').trim();
             if (!bibd || bibd === '11020115456') bibd = '00011020115456';
             localStorage.setItem('pistachigo_bibd_acc', bibd);
-            const mode = localStorage.getItem('pistachigo_stock_mode') || 'ready';
+            const mode = localStorage.getItem('pistachigo_stock_mode') || 'ready_7_9';
             const happy = isHappyHourActive();
             const isBm = currentLang === 'bm';
 
@@ -2243,18 +2247,30 @@ function jsonResponse(obj) {
 
             if (dot && text) {
                 dot.className = 'w-4 h-4 rounded-full animate-pulse shrink-0 ring-4';
-                if (mode === 'low') {
+                if (mode === 'ready_12_2') {
+                    dot.classList.add('bg-pistachio-400', 'ring-pistachio-400/30');
+                    text.textContent = isBm
+                        ? 'Stok Sedia • Penghantaran (12:00 PM – 2:00 PM)'
+                        : 'Ready Stock Delivery (12:00 PM – 2:00 PM)';
+                } else if (mode === 'ready_4_6') {
+                    dot.classList.add('bg-pistachio-400', 'ring-pistachio-400/30');
+                    text.textContent = isBm
+                        ? 'Stok Sedia • Penghantaran (4:00 PM – 6:00 PM)'
+                        : 'Ready Stock Delivery (4:00 PM – 6:00 PM)';
+                } else if (mode === 'low') {
                     dot.classList.add('bg-amber-400', 'ring-amber-400/30');
-                    text.textContent = isBm ? 'Stok Terhad • Penghantaran Robux 7–9 PM' : 'Low Stock • Robux Delivery 7:00 PM – 9:00 PM';
+                    text.textContent = isBm ? 'Stok Terhad • Pakej Terhad' : 'Low Stock • Limited Packs';
                 } else if (mode === 'away') {
                     dot.classList.add('bg-rose-500', 'ring-rose-500/30');
-                    text.textContent = isBm ? 'Sedang Tiada • Penghantaran Robux Sedikit Lewat' : 'Away Right Now • Delayed Robux Delivery';
+                    text.textContent = isBm ? 'Sedang Tiada • Penghantaran Sedikit Lewat' : 'Away Right Now • Delayed Delivery';
                 } else if (mode === 'restocking') {
                     dot.classList.add('bg-orange-400', 'ring-orange-400/30');
                     text.textContent = isBm ? 'Sedang Menambah Stok • Akan Kembali' : 'Restocking Soon • Back Shortly';
                 } else {
                     dot.classList.add('bg-pistachio-400', 'ring-pistachio-400/30');
-                    text.textContent = isBm ? 'Stok Sedia • Penghantaran Robux (7:00 PM – 9:00 PM)' : 'Ready Stock • Robux Delivery (7:00 PM – 9:00 PM)';
+                    text.textContent = isBm
+                        ? 'Stok Sedia • Penghantaran (7:00 PM – 9:00 PM)'
+                        : 'Ready Stock Delivery (7:00 PM – 9:00 PM)';
                 }
             }
         }
@@ -2277,3 +2293,4 @@ function jsonResponse(obj) {
     </script>
 </body>
 </html>
+
