@@ -1,3 +1,4 @@
+Here is the complete, updated HTML file with both fixes applied: loadLiveStoreSettingsFromSheet() now explicitly respects availMode: 'none' from your Google Sheet without overwriting it, and applyStoreSettings() uses both classList.add('hidden') and style.display = 'none' so the notice row stays completely hidden.
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1442,8 +1443,15 @@
                     localStorage.setItem('pistachigo_bibd_acc', remoteBibd);
                     localStorage.setItem('pistachigo_stock_mode', json.settings.stockMode || 'ready_7_9');
                     localStorage.setItem('pistachigo_happy_hour', json.settings.happyHour ? 'true' : 'false');
-                    if (json.settings.availMode) localStorage.setItem('pistachigo_avail_mode', String(json.settings.availMode).toLowerCase());
-                    if (typeof json.settings.availCustom === 'string') localStorage.setItem('pistachigo_avail_custom', json.settings.availCustom);
+
+                    // Respect explicit 'none' from Sheet; only fall back if key is missing/undefined
+                    if (Object.prototype.hasOwnProperty.call(json.settings, 'availMode') && json.settings.availMode !== undefined) {
+                        const normalizedAvail = String(json.settings.availMode || 'none').toLowerCase().trim();
+                        localStorage.setItem('pistachigo_avail_mode', normalizedAvail || 'none');
+                    }
+                    if (typeof json.settings.availCustom === 'string') {
+                        localStorage.setItem('pistachigo_avail_custom', json.settings.availCustom);
+                    }
                     applyStoreSettings();
                     renderPackages();
                 }
@@ -1683,7 +1691,9 @@
             if (availRow && availIcon && availText) {
                 if (availMode === 'none') {
                     availRow.classList.add('hidden');
+                    availRow.style.display = 'none';
                 } else {
+                    availRow.style.display = '';
                     availRow.classList.remove('hidden');
                     availRow.className = 'flex items-start gap-3 px-4 py-3.5 rounded-2xl border-2 text-xs sm:text-sm font-semibold leading-snug shadow-sm transition-colors';
                     if (availMode === 'available') {
@@ -1722,3 +1732,4 @@
     </script>
 </body>
 </html>
+
